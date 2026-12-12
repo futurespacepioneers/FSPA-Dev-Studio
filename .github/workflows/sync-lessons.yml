@@ -1,0 +1,47 @@
+name: Sync Curriculum to FSPA-Cubesat-Lessons
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - "curriculum/**"
+
+jobs:
+  sync-lessons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout FSPA-Dev-Studio
+        uses: actions/checkout@v4
+
+      - name: Check LESSONS_SYNC_TOKEN secret
+        env:
+          TOKEN: ${{ secrets.LESSONS_SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "LESSONS_SYNC_TOKEN secret is not configured. Add a PAT with write access to futurespacepioneers/FSPA-Cubesat-Lessons."
+            exit 1
+          fi
+
+      - name: Mirror curriculum/ to FSPA-Cubesat-Lessons
+        env:
+          TOKEN: ${{ secrets.LESSONS_SYNC_TOKEN }}
+        run: |
+          git config --global user.name "FSPA Automation"
+          git config --global user.email "automation@futurespacepioneers.org"
+          REPO_URL="https://x-access-token:${TOKEN}@github.com/futurespacepioneers/FSPA-Cubesat-Lessons.git"
+          if git ls-remote --exit-code --heads "$REPO_URL" main >/dev/null 2>&1; then
+            git clone --branch main "$REPO_URL" lessons-repo
+          else
+            git init -b main lessons-repo
+            git -C lessons-repo remote add origin "$REPO_URL"
+          fi
+          rsync -a --delete --exclude='.git' curriculum/ lessons-repo/
+          cd lessons-repo
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "Sync CubeSat lesson plans from FSPA-Dev-Studio (${GITHUB_SHA::7})"
+            git push -u origin main
+          else
+            echo "No curriculum changes to push."
+          fi

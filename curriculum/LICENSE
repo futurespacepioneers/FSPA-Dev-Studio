@@ -1,0 +1,60 @@
+FSPA CubeSat Lessons — Dual Licensing Notice
+============================================
+
+This repository uses a dual license to keep educational materials non-commercial
+while allowing students, educators, and makers to freely use all code snippets
+and firmware templates.
+
+-------------------------------------------------------------------------------
+1. LESSON PLANS, GUIDES & CURRICULUM TEXT — CC BY-NC-SA 4.0
+-------------------------------------------------------------------------------
+
+All lesson descriptions, instructions, checklists, explanations, and curriculum
+metadata (including `lessons.json`, `paths/*.json` narrative content, `README.md`,
+and `manifest.json`) are licensed under the:
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+(CC BY-NC-SA 4.0)
+
+You are free to:
+- Share — copy and redistribute the material in any medium or format
+- Adapt — remix, transform, and build upon the material
+
+Under the following terms:
+- Attribution — You must give appropriate credit to Future Space Pioneers Academy
+  (https://github.com/futurespacepioneers), provide a link to the license, and
+  indicate if changes were made.
+- NonCommercial — You may not use the material for commercial purposes.
+- ShareAlike — If you remix, transform, or build upon the material, you must
+  distribute your contributions under the same license as the original.
+
+Full legal text:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+-------------------------------------------------------------------------------
+2. CODE TEMPLATES & SNIPPETS — MIT LICENSE
+-------------------------------------------------------------------------------
+
+All source code templates and embedded code snippets (including all files under
+`templates/` and `"code"` / `"scaffold"` snippets inside the lesson files) are
+licensed under the MIT License:
+
+Copyright (c) 2026 Future Space Pioneers Academy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -37,10 +37,10 @@ class UpdateService:
 
     def get_config(self) -> dict[str, Any]:
         cfg = {
-            "appRepo": "YOUR_GITHUB_USERNAME/fspa-dev-studio",
-            "lessonsRepo": "YOUR_GITHUB_USERNAME/fspa-dev-studio",
+            "appRepo": "futurespacepioneers/FSPA-Dev-Studio",
+            "lessonsRepo": "futurespacepioneers/FSPA-Cubesat-Lessons",
             "lessonsBranch": "main",
-            "lessonsSubpath": "curriculum",
+            "lessonsSubpath": "",
             "autoCheckOnStartup": True,
         }
         if self.bundled_config_path.exists():
