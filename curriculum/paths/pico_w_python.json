@@ -1,0 +1,427 @@
+{
+  "title": "Raspberry Pi Pico W \u2022 Python (MicroPython) Path",
+  "subtitle": "Build the standard FSPA Wireless Satellite API on RP2040 Pico W using MicroPython",
+  "lessons": [
+    {
+      "id": "step1",
+      "number": 1,
+      "title": "Pico W UF2 Firmware & USB Serial Setup",
+      "duration": "10 min",
+      "summary": "Prepare your Raspberry Pi Pico W with MicroPython and connect over USB CDC serial.",
+      "concepts": [
+        "RP2040 BOOTSEL",
+        "MicroPython .uf2",
+        "USB CDC Serial"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": null,
+      "instructions": [
+        "Hold BOOTSEL while plugging your Pico W into USB, then drop the official Pico W MicroPython .uf2 onto RPI-RP2.",
+        "Wait for the Pico W to reboot into USB serial mode and select its port in the top toolbar."
+      ],
+      "tasks": [
+        {
+          "id": "s1_driver",
+          "label": "USB CDC / UF2 connection ready",
+          "autoCheck": "driver_ready"
+        },
+        {
+          "id": "s1_port",
+          "label": "Pico W serial port selected in toolbar",
+          "autoCheck": "port_selected"
+        }
+      ]
+    },
+    {
+      "id": "step2",
+      "number": 2,
+      "title": "Hello World: Onboard LED & Serial",
+      "duration": "10 min",
+      "summary": "Blink the Pico W CYW43 onboard LED and stream status messages over USB serial.",
+      "concepts": [
+        "Pin('LED')",
+        "115200 Serial",
+        "Verify & Run"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_python/step2_rgb_blink",
+      "expectedSerialPattern": "Pico W System Check: Ready!",
+      "instructions": [
+        "Load the Step 2 Pico W starter script.",
+        "Verify syntax and upload/run on your Pico W."
+      ],
+      "tasks": [
+        {
+          "id": "s2_compile",
+          "label": "Verify Python syntax cleanly",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s2_upload",
+          "label": "Run script on Pico W",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s2_serial",
+          "label": "See 'Pico W System Check: Ready!' in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 2: Hello World: Onboard LED & Serial\n\n# [STEP 2.1] Add imports, pins & configuration for Lesson 2\n\n# [STEP 2.2] Add hardware setup & helper functions\n\n# [STEP 2.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Hello World: Onboard LED & Serial.",
+            "marker": "# [STEP 2.1] Add imports, pins & configuration for Lesson 2",
+            "code": "# Step 2 (Pico W MicroPython): Onboard LED & Serial Telemetry\nimport time\nfrom machine import Pin\n\nled = Pin(\"LED\", Pin.OUT)"
+          },
+          {
+            "id": "2.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 2.2] Add hardware setup & helper functions",
+            "code": "print(\"Pico W System Check: Ready!\")\n\nwhile True:\n    led.value(1)\n    print(\"Pico W LED Status: ON\")"
+          },
+          {
+            "id": "2.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 2.3] Add main control loop / telemetry output",
+            "code": "time.sleep(1)\n\n    led.value(0)\n    print(\"Pico W LED Status: OFF\")\n    time.sleep(1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step3",
+      "number": 3,
+      "title": "Solar Panel Servos (GP14 & GP15)",
+      "duration": "15 min",
+      "summary": "Sweep dual SG90 servos using RP2040 hardware PWM on GP14 and GP15.",
+      "concepts": [
+        "machine.PWM",
+        "50Hz Servo Timing",
+        "GP14 / GP15"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_python/step3_servo_sweep",
+      "expectedSerialPattern": "Sweeping servos...",
+      "instructions": [
+        "Wire Servo 1 to GP14 and Servo 2 to GP15.",
+        "Load Step 3, Verify, and Run on your Pico W."
+      ],
+      "tasks": [
+        {
+          "id": "s3_compile",
+          "label": "Verify servo Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s3_upload",
+          "label": "Run and verify dual servo sweep",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 3: Solar Panel Servos (GP14 & GP15)\n\n# [STEP 3.1] Add imports, pins & configuration for Lesson 3\n\n# [STEP 3.2] Add hardware setup & helper functions\n\n# [STEP 3.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Solar Panel Servos (GP14 & GP15).",
+            "marker": "# [STEP 3.1] Add imports, pins & configuration for Lesson 3",
+            "code": "# Step 3 (Pico W MicroPython): Dual Servo Sweep (GP14 & GP15)\nimport time\nfrom machine import Pin, PWM\n\nservo1 = PWM(Pin(14))\nservo2 = PWM(Pin(15))\nservo1.freq(50)\nservo2.freq(50)"
+          },
+          {
+            "id": "3.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 3.2] Add hardware setup & helper functions",
+            "code": "def set_angle(pwm, angle):\n    angle = max(0, min(180, angle))\n    us = 500 + (angle / 180.0) * 1900\n    pwm.duty_ns(int(us * 1000))\n\nprint(\"Sweeping servos...\")"
+          },
+          {
+            "id": "3.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 3.3] Add main control loop / telemetry output",
+            "code": "while True:\n    for pos in range(0, 181, 10):\n        set_angle(servo1, pos)\n        set_angle(servo2, pos)\n        time.sleep_ms(50)\n    for pos in range(180, -1, -10):\n        set_angle(servo1, pos)\n        set_angle(servo2, pos)\n        time.sleep_ms(50)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step4",
+      "number": 4,
+      "title": "DC Motors with H-Bridge PWM (GP18/GP19)",
+      "duration": "15 min",
+      "summary": "Drive Motor 1 forward and reverse using RP2040 PWM.",
+      "concepts": [
+        "H-Bridge",
+        "5kHz PWM",
+        "duty_u16()"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_python/step4_dc_motors",
+      "expectedSerialPattern": "Testing Motor 1 Forward and Reverse...",
+      "instructions": [
+        "Connect Motor 1 H-bridge inputs to GP18 and GP19.",
+        "Load Step 4, Verify, and Run."
+      ],
+      "tasks": [
+        {
+          "id": "s4_compile",
+          "label": "Verify DC motor script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s4_upload",
+          "label": "Run and confirm Forward/Reverse",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 4: DC Motors with H-Bridge PWM (GP18/GP19)\n\n# [STEP 4.1] Add imports, pins & configuration for Lesson 4\n\n# [STEP 4.2] Add hardware setup & helper functions\n\n# [STEP 4.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for DC Motors with H-Bridge PWM (GP18/GP19).",
+            "marker": "# [STEP 4.1] Add imports, pins & configuration for Lesson 4",
+            "code": "# Step 4 (Pico W MicroPython): DC Motor H-Bridge PWM (GP18 & GP19)\nimport time\nfrom machine import Pin, PWM\n\nm1_a = PWM(Pin(18))\nm1_b = PWM(Pin(19))\nm1_a.freq(5000)\nm1_b.freq(5000)\n\ndef drive_motor(pwm_a, pwm_b, speed):\n    speed = max(-255, min(255, int(speed)))"
+          },
+          {
+            "id": "4.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 4.2] Add hardware setup & helper functions",
+            "code": "duty = int(abs(speed) / 255 * 65535)\n    if speed > 0:\n        pwm_a.duty_u16(duty); pwm_b.duty_u16(0)\n    elif speed < 0:\n        pwm_a.duty_u16(0); pwm_b.duty_u16(duty)\n    else:\n        pwm_a.duty_u16(0); pwm_b.duty_u16(0)\n\nprint(\"Testing Motor 1 Forward and Reverse...\")\n\nwhile True:"
+          },
+          {
+            "id": "4.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 4.3] Add main control loop / telemetry output",
+            "code": "print(\"M1 Forward 75% Speed\")\n    drive_motor(m1_a, m1_b, 191)\n    time.sleep(2)\n    print(\"M1 Stop\")\n    drive_motor(m1_a, m1_b, 0)\n    time.sleep(1)\n    print(\"M1 Reverse 75% Speed\")\n    drive_motor(m1_a, m1_b, -191)\n    time.sleep(2)\n    print(\"M1 Stop\")\n    drive_motor(m1_a, m1_b, 0)\n    time.sleep(1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step5",
+      "number": 5,
+      "title": "BNO055 9-DOF IMU Telemetry (I2C0 GP4/GP5)",
+      "duration": "15 min",
+      "summary": "Read live Heading, Roll, and Pitch from the BNO055 on I2C0 (SDA=GP4, SCL=GP5).",
+      "concepts": [
+        "I2C0",
+        "0x28 Address",
+        "Euler Angles"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_python/step5_bno055_imu",
+      "expectedSerialPattern": "BNO055 Sensor Initialized Successfully!",
+      "instructions": [
+        "Connect BNO055 to GP4 (SDA) and GP5 (SCL).",
+        "Load Step 5, Verify, and Run."
+      ],
+      "tasks": [
+        {
+          "id": "s5_compile",
+          "label": "Verify IMU script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s5_upload",
+          "label": "Run and observe Euler angles",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 5: BNO055 9-DOF IMU Telemetry (I2C0 GP4/GP5)\n\n# [STEP 5.1] Add imports, pins & configuration for Lesson 5\n\n# [STEP 5.2] Add hardware setup & helper functions\n\n# [STEP 5.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for BNO055 9-DOF IMU Telemetry (I2C0 GP4/GP5).",
+            "marker": "# [STEP 5.1] Add imports, pins & configuration for Lesson 5",
+            "code": "# Step 5 (Pico W MicroPython): BNO055 9-DOF IMU Telemetry (I2C0 GP4/GP5)\nimport struct\nimport time\nfrom machine import Pin, I2C\n\nBNO055_ADDR = 0x28"
+          },
+          {
+            "id": "5.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 5.2] Add hardware setup & helper functions",
+            "code": "i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)\n\nif BNO055_ADDR not in i2c.scan():\n    raise RuntimeError(\"BNO055 not detected! Check SDA=GP4, SCL=GP5.\")\n\ni2c.writeto_mem(BNO055_ADDR, 0x3D, b\"\\x0C\")\ntime.sleep_ms(30)"
+          },
+          {
+            "id": "5.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 5.3] Add main control loop / telemetry output",
+            "code": "print(\"BNO055 Sensor Initialized Successfully!\")\n\nwhile True:\n    raw = i2c.readfrom_mem(BNO055_ADDR, 0x1A, 6)\n    h, r, p = struct.unpack(\"<hhh\", raw)\n    print(f\"Heading: {h / 16.0:.1f} deg | Roll: {r / 16.0:.1f} deg | Pitch: {p / 16.0:.1f} deg\")\n    time.sleep_ms(250)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step6",
+      "number": 6,
+      "title": "Pico W Wi-Fi Connection",
+      "duration": "10 min",
+      "summary": "Connect the Pico W CYW43439 Wi-Fi radio to your network and read its IP.",
+      "concepts": [
+        "network.WLAN",
+        "CYW43 Wi-Fi",
+        "IP Discovery"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_python/step6_wifi",
+      "expectedSerialPattern": "WiFi connected successfully!",
+      "instructions": [
+        "Set WIFI_SSID and WIFI_PASSWORD, then run Step 6 to print your Pico W IP."
+      ],
+      "tasks": [
+        {
+          "id": "s6_upload",
+          "label": "Run Wi-Fi script on Pico W",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s6_serial",
+          "label": "Confirm Wi-Fi connection in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 6: Pico W Wi-Fi Connection\n\n# [STEP 6.1] Add imports, pins & configuration for Lesson 6\n\n# [STEP 6.2] Add hardware setup & helper functions\n\n# [STEP 6.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "6.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Pico W Wi-Fi Connection.",
+            "marker": "# [STEP 6.1] Add imports, pins & configuration for Lesson 6",
+            "code": "# Step 6 (Pico W MicroPython): Wi-Fi Connection\nimport time\nimport network\n\nWIFI_SSID = \"YOUR_WIFI_SSID\"\nWIFI_PASSWORD = \"YOUR_WIFI_PASSWORD\""
+          },
+          {
+            "id": "6.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 6.2] Add hardware setup & helper functions",
+            "code": "wlan = network.WLAN(network.STA_IF)\nwlan.active(True)\nwlan.connect(WIFI_SSID, WIFI_PASSWORD)\n\nprint(\"Connecting to\", WIFI_SSID)"
+          },
+          {
+            "id": "6.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 6.3] Add main control loop / telemetry output",
+            "code": "while not wlan.isconnected():\n    time.sleep(0.5)\n    print(\".\", end=\"\")\n\nprint(\"\\nWiFi connected successfully!\")\nprint(\"IP Address:\", wlan.ifconfig()[0])"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step7",
+      "number": 7,
+      "title": "Pico W Wireless Satellite API",
+      "duration": "20 min",
+      "summary": "Run the standard FSPA HTTP + WebSocket API server on Pico W.",
+      "concepts": [
+        "uasyncio Server",
+        "WebSockets",
+        "Unified FSPA API"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_python/step7_satellite_api",
+      "expectedSerialPattern": "Satellite API & WebSocket server online!",
+      "instructions": [
+        "Enter your Wi-Fi credentials in Step 7, Verify, and Run on Pico W.",
+        "Note the IP address printed to Serial Monitor."
+      ],
+      "tasks": [
+        {
+          "id": "s7_compile",
+          "label": "Verify Satellite API script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s7_upload",
+          "label": "Run Satellite API on Pico W",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s7_serial",
+          "label": "Confirm API & WebSocket server online",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 7: Pico W Wireless Satellite API\n\n# [STEP 7.1] Add imports, pins & configuration for Lesson 7\n\n# [STEP 7.2] Add hardware setup & helper functions\n\n# [STEP 7.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "7.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Pico W Wireless Satellite API.",
+            "marker": "# [STEP 7.1] Add imports, pins & configuration for Lesson 7",
+            "code": "# Step 7 (Pico W MicroPython): Standard FSPA Wireless Satellite API + WebSocket Server\n# Identical HTTP REST + WebSocket API to the ESP32 firmware!\n\nimport uasyncio as asyncio\nimport ubinascii\nimport uhashlib\nimport ujson\nimport network\nimport struct\nfrom machine import Pin, PWM, I2C\n\nWIFI_SSID = \"YOUR_WIFI_SSID\"\nWIFI_PASSWORD = \"YOUR_WIFI_PASSWORD\"\n\nled = Pin(\"LED\", Pin.OUT)\nservo1 = PWM(Pin(14)); servo1.freq(50)\nservo2 = PWM(Pin(15)); servo2.freq(50)\nmotors = [\n    (PWM(Pin(18)), PWM(Pin(19))),\n    (PWM(Pin(20)), PWM(Pin(21))),\n    (PWM(Pin(6)),  PWM(Pin(7))),\n]\nfor pa, pb in motors:\n    pa.freq(5000); pb.freq(5000)\n\nstate = {\n    \"servo1\": 90,\n    \"servo2\": 90,\n    \"motors\": [0, 0, 0],\n    \"imu\": {\"connected\": False, \"heading\": 0.0, \"roll\": 0.0, \"pitch\": 0.0},\n    \"config\": {\"imuIntervalMs\": 250, \"servoMoveIntervalMs\": 25, \"ledColor\": [0, 173, 181]},\n}\nws_clients = []\n\ndef set_servo(pwm, angle):\n    angle = max(0, min(180, int(angle)))\n    us = 500 + (angle / 180.0) * 1900\n    pwm.duty_ns(int(us * 1000))\n    return angle\n\ndef drive_motor(idx, speed):\n    speed = max(-255, min(255, int(speed)))\n    state[\"motors\"][idx] = speed\n    pa, pb = motors[idx]\n    duty = int(abs(speed) / 255 * 65535)\n    if speed > 0:\n        pa.duty_u16(duty); pb.duty_u16(0)\n    elif speed < 0:\n        pa.duty_u16(0); pb.duty_u16(duty)\n    else:\n        pa.duty_u16(0); pb.duty_u16(0)\n\ndef estop():\n    for i in range(3):\n        drive_motor(i, 0)\n    led.value(0)\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)\nif 0x28 in i2c.scan():\n    i2c.writeto_mem(0x28, 0x3D, b\"\\x0C\")\n    state[\"imu\"][\"connected\"] = True"
+          },
+          {
+            "id": "7.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 7.2] Add hardware setup & helper functions",
+            "code": "def handle_ws_cmd(msg):\n    if msg == \"ESTOP:ALL\":\n        estop()\n        return\n    parts = msg.split(\":\")\n    if parts[0] == \"SERVO\" and len(parts) == 4:\n        sid, val, sync = int(parts[1]), int(parts[2]), int(parts[3])\n        if sync == 1:\n            state[\"servo1\"] = set_servo(servo1, val)\n            state[\"servo2\"] = set_servo(servo2, val)\n        elif sid == 1:\n            state[\"servo1\"] = set_servo(servo1, val)\n        elif sid == 2:\n            state[\"servo2\"] = set_servo(servo2, val)\n    elif parts[0] in (\"M1\", \"M2\", \"M3\") and len(parts) == 3:\n        idx = int(parts[0][1]) - 1\n        d, spd = parts[1], int(parts[2])\n        drive_motor(idx, spd if d == \"FWD\" else (-spd if d == \"REV\" else 0))\n\nasync def ws_send(writer, text):\n    data = text.encode()\n    header = bytearray([0x81])\n    if len(data) < 126:\n        header.append(len(data))\n    else:\n        header.append(126)\n        header.extend(struct.pack(\">H\", len(data)))\n    writer.write(header + data)\n    await writer.drain()\n\nasync def broadcast(text):\n    for w in list(ws_clients):\n        try:\n            await ws_send(w, text)\n        except Exception:\n            if w in ws_clients:\n                ws_clients.remove(w)\n\nasync def handle_client(reader, writer):\n    try:\n        req = await reader.read(2048)\n        if not req:\n            return\n        head, _, body = req.partition(b\"\\r\\n\\r\\n\")\n        lines = head.decode(errors=\"ignore\").split(\"\\r\\n\")\n        method, path, _ = lines[0].split(\" \", 2)\n        headers = {k.lower(): v.strip() for k, _, v in (l.partition(\":\") for l in lines[1:]) if _}\n\n        if path == \"/ws\" and \"sec-websocket-key\" in headers:\n            key = headers[\"sec-websocket-key\"] + \"258EAFA5-E914-47DA-95CA-C5AB0DC85B11\"\n            accept = ubinascii.b2a_base64(uhashlib.sha1(key.encode()).digest()).decode().strip()\n            writer.write(\n                f\"HTTP/1.1 101 Switching Protocols\\r\\nUpgrade: websocket\\r\\nConnection: Upgrade\\r\\nSec-WebSocket-Accept: {accept}\\r\\n\\r\\n\".encode()\n            )\n            await writer.drain()\n            ws_clients.append(writer)\n            await ws_send(writer, f\"SERVO:{state['servo1']}:{state['servo2']}\")\n            while True:\n                hdr = await reader.readexactly(2)\n                length = hdr[1] & 0x7F\n                if length == 126:"
+          },
+          {
+            "id": "7.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 7.3] Add main control loop / telemetry output",
+            "code": "length = struct.unpack(\">H\", await reader.readexactly(2))[0]\n                mask = await reader.readexactly(4) if (hdr[1] & 0x80) else b\"\"\n                payload = bytearray(await reader.readexactly(length))\n                if mask:\n                    for i in range(length):\n                        payload[i] ^= mask[i % 4]\n                if (hdr[0] & 0x0F) == 8:\n                    break\n                handle_ws_cmd(payload.decode(errors=\"ignore\"))\n            return\n\n        if method == \"OPTIONS\":\n            resp_body, code = \"\", \"204 No Content\"\n        elif path == \"/api/status\":\n            resp_body, code = ujson.dumps({\n                \"device\": \"Raspberry Pi Pico W (MicroPython)\",\n                \"servos\": {\"servo1\": state[\"servo1\"], \"servo2\": state[\"servo2\"]},\n                \"motors\": {\"M1\": state[\"motors\"][0], \"M2\": state[\"motors\"][1], \"M3\": state[\"motors\"][2]},\n                \"imu\": state[\"imu\"],\n                \"config\": state[\"config\"],\n            }), \"200 OK\"\n        elif path == \"/api/estop\" and method == \"POST\":\n            estop()\n            resp_body, code = '{\"estop\":true}', \"200 OK\"\n        elif path == \"/api/config\" and method == \"POST\":\n            cfg = ujson.loads(body.decode())\n            state[\"config\"].update(cfg)\n            resp_body, code = ujson.dumps(state), \"200 OK\"\n        else:\n            resp_body, code = '{\"status\":\"online\",\"mode\":\"Pico W MicroPython Satellite API\"}', \"200 OK\"\n\n        cors = \"Access-Control-Allow-Origin: *\\r\\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\\r\\nAccess-Control-Allow-Headers: Content-Type\\r\\n\"\n        writer.write(f\"HTTP/1.1 {code}\\r\\nContent-Type: application/json\\r\\n{cors}Content-Length: {len(resp_body)}\\r\\n\\r\\n{resp_body}\".encode())\n        await writer.drain()\n    except Exception:\n        pass\n    finally:\n        if writer in ws_clients:\n            ws_clients.remove(writer)\n        writer.close()\n\nasync def imu_loop():\n    while True:\n        if state[\"imu\"][\"connected\"]:\n            h, r, p = struct.unpack(\"<hhh\", i2c.readfrom_mem(0x28, 0x1A, 6))\n            state[\"imu\"][\"heading\"], state[\"imu\"][\"roll\"], state[\"imu\"][\"pitch\"] = h / 16.0, r / 16.0, p / 16.0\n            await broadcast(f\"IMU:{h/16.0:.1f}:{r/16.0:.1f}:{p/16.0:.1f}\")\n        await asyncio.sleep_ms(state[\"config\"][\"imuIntervalMs\"])\n\nasync def main():\n    wlan = network.WLAN(network.STA_IF)\n    wlan.active(True)\n    wlan.connect(WIFI_SSID, WIFI_PASSWORD)\n    while not wlan.isconnected():\n        await asyncio.sleep(0.5)\n    led.value(1)\n    print(\"IP Address:\", wlan.ifconfig()[0])\n    print(\"Satellite API & WebSocket server online!\")\n    await asyncio.start_server(handle_client, \"0.0.0.0\", 80)\n    await imu_loop()\n\nasyncio.run(main())"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step8",
+      "number": 8,
+      "title": "Local Web Control Panel & Hot Config",
+      "duration": "20 min",
+      "summary": "Use the exact same FSPA Web Control Panel to drive your Pico W CubeSat wirelessly!",
+      "concepts": [
+        "Hardware-Agnostic Web UI",
+        "Zero-Reflash UI",
+        "Live Telemetry"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "web_panel",
+      "instructions": [
+        "Open the Web Control Panel and enter your Pico W's IP address.",
+        "Verify servos, motors, E-Stop, and live IMU telemetry!"
+      ],
+      "tasks": [
+        {
+          "id": "s8_connect",
+          "label": "Connect Local Web Panel to Pico W IP",
+          "autoCheck": "panel_connected"
+        },
+        {
+          "id": "s8_servos",
+          "label": "Test dual servos + Link Servos Together",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_motors",
+          "label": "Test motors & Emergency Stop All",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_hotcfg",
+          "label": "Update IMU interval via Hot Config API",
+          "autoCheck": "manual"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+dist/
+build/fspa_dev_studio/
+build/dmg_staging/
+build/icon.iconset/
+*.spec.bak

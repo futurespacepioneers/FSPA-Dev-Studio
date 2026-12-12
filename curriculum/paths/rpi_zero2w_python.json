@@ -1,0 +1,402 @@
+{
+  "title": "Raspberry Pi Zero 2 W \u2022 Python 3 Path",
+  "subtitle": "Build the standard FSPA Wireless Satellite API on Linux with Python 3, gpiozero, and smbus2",
+  "lessons": [
+    {
+      "id": "step1",
+      "number": 1,
+      "title": "Pi OS, Wi-Fi & SSH Setup",
+      "duration": "15 min",
+      "summary": "Flash Raspberry Pi OS Lite with hostname 'mysatellite', enable I2C, and verify network reachability.",
+      "concepts": [
+        "Raspberry Pi Imager",
+        "mDNS (mysatellite.local)",
+        "I2C Interface"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": null,
+      "instructions": [
+        "Flash Raspberry Pi OS Lite using Raspberry Pi Imager with SSH, Wi-Fi, and hostname 'mysatellite'.",
+        "Enable I2C via 'sudo raspi-config' -> Interface Options -> I2C.",
+        "Verify mysatellite.local resolves on your Wi-Fi network."
+      ],
+      "tasks": [
+        {
+          "id": "s1_driver",
+          "label": "Pi OS Wi-Fi & I2C setup verified",
+          "autoCheck": "driver_ready"
+        },
+        {
+          "id": "s1_port",
+          "label": "Confirm Pi reachable at mysatellite.local or IP",
+          "autoCheck": "manual"
+        }
+      ]
+    },
+    {
+      "id": "step2",
+      "number": 2,
+      "title": "Hello World: GPIO 18 Status LED",
+      "duration": "10 min",
+      "summary": "Blink a status LED on GPIO 18 using gpiozero.",
+      "concepts": [
+        "gpiozero.LED",
+        "Python 3 Syntax Check"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_python/step2_rgb_blink",
+      "instructions": [
+        "Load Step 2, click Verify to check Python syntax, and run on your Pi."
+      ],
+      "tasks": [
+        {
+          "id": "s2_compile",
+          "label": "Verify Python 3 syntax cleanly",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s2_upload",
+          "label": "Run script on Raspberry Pi Zero 2 W",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 2: Hello World: GPIO 18 Status LED\n\n# [STEP 2.1] Add imports, pins & configuration for Lesson 2\n\n# [STEP 2.2] Add hardware setup & helper functions\n\n# [STEP 2.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Hello World: GPIO 18 Status LED.",
+            "marker": "# [STEP 2.1] Add imports, pins & configuration for Lesson 2",
+            "code": "# Step 2 (Raspberry Pi Zero 2 W Python 3): GPIO Status LED & Telemetry\nimport time\n\ntry:\n    from gpiozero import LED\n    led = LED(18)"
+          },
+          {
+            "id": "2.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 2.2] Add hardware setup & helper functions",
+            "code": "except Exception:\n    led = None\n\nprint(\"Pi Zero 2 W System Check: Ready!\")\n\nwhile True:\n    if led:"
+          },
+          {
+            "id": "2.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 2.3] Add main control loop / telemetry output",
+            "code": "led.on()\n    print(\"GPIO 18 LED Status: ON\")\n    time.sleep(1)\n    if led:\n        led.off()\n    print(\"GPIO 18 LED Status: OFF\")\n    time.sleep(1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step3",
+      "number": 3,
+      "title": "Solar Panel Servos (GPIO 12 & 13)",
+      "duration": "15 min",
+      "summary": "Drive dual AngularServos on GPIO 12 and 13.",
+      "concepts": [
+        "gpiozero.AngularServo",
+        "Pulse Width Calibration"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_python/step3_servo_sweep",
+      "instructions": [
+        "Load Step 3, Verify syntax, and run on your Pi."
+      ],
+      "tasks": [
+        {
+          "id": "s3_compile",
+          "label": "Verify servo Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s3_upload",
+          "label": "Confirm servos sweep 0\u00b0\u2013180\u00b0",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 3: Solar Panel Servos (GPIO 12 & 13)\n\n# [STEP 3.1] Add imports, pins & configuration for Lesson 3\n\n# [STEP 3.2] Add hardware setup & helper functions\n\n# [STEP 3.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Solar Panel Servos (GPIO 12 & 13).",
+            "marker": "# [STEP 3.1] Add imports, pins & configuration for Lesson 3",
+            "code": "# Step 3 (Raspberry Pi Zero 2 W Python 3): Dual Servo Sweep (GPIO 12 & 13)\nimport time\nfrom gpiozero import AngularServo\n\nservo1 = AngularServo(12, min_angle=0, max_angle=180, min_pulse_width=0.0005, max_pulse_width=0.0024)\nservo2 = AngularServo(13, min_angle=0, max_angle=180, min_pulse_width=0.0005, max_pulse_width=0.0024)"
+          },
+          {
+            "id": "3.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 3.2] Add hardware setup & helper functions",
+            "code": "print(\"Sweeping servos...\")\n\nwhile True:\n    for pos in range(0, 181, 10):\n        servo1.angle = pos"
+          },
+          {
+            "id": "3.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 3.3] Add main control loop / telemetry output",
+            "code": "servo2.angle = pos\n        time.sleep(0.05)\n    for pos in range(180, -1, -10):\n        servo1.angle = pos\n        servo2.angle = pos\n        time.sleep(0.05)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step4",
+      "number": 4,
+      "title": "DC Motors with H-Bridge (GPIO 17/27)",
+      "duration": "15 min",
+      "summary": "Control motor speed and direction with gpiozero.Motor.",
+      "concepts": [
+        "gpiozero.Motor",
+        "PWM Duty"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_python/step4_dc_motors",
+      "instructions": [
+        "Load Step 4, Verify syntax, and test Motor 1 on your Pi."
+      ],
+      "tasks": [
+        {
+          "id": "s4_compile",
+          "label": "Verify motor Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s4_upload",
+          "label": "Confirm Motor 1 Forward/Reverse",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 4: DC Motors with H-Bridge (GPIO 17/27)\n\n# [STEP 4.1] Add imports, pins & configuration for Lesson 4\n\n# [STEP 4.2] Add hardware setup & helper functions\n\n# [STEP 4.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for DC Motors with H-Bridge (GPIO 17/27).",
+            "marker": "# [STEP 4.1] Add imports, pins & configuration for Lesson 4",
+            "code": "# Step 4 (Raspberry Pi Zero 2 W Python 3): DC Motor H-Bridge PWM (GPIO 17 & 27)\nimport time\nfrom gpiozero import Motor\n\nm1 = Motor(forward=17, backward=27, pwm=True)\nprint(\"Testing Motor 1 Forward and Reverse...\")"
+          },
+          {
+            "id": "4.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 4.2] Add hardware setup & helper functions",
+            "code": "while True:\n    print(\"M1 Forward 75% Speed\")\n    m1.forward(0.75)\n    time.sleep(2)\n    print(\"M1 Stop\")\n    m1.stop()"
+          },
+          {
+            "id": "4.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 4.3] Add main control loop / telemetry output",
+            "code": "time.sleep(1)\n    print(\"M1 Reverse 75% Speed\")\n    m1.backward(0.75)\n    time.sleep(2)\n    print(\"M1 Stop\")\n    m1.stop()\n    time.sleep(1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step5",
+      "number": 5,
+      "title": "BNO055 IMU over Linux I2C (/dev/i2c-1)",
+      "duration": "15 min",
+      "summary": "Read live Heading, Roll, and Pitch using smbus2.",
+      "concepts": [
+        "SMBus(1)",
+        "BNO055 NDOF Mode",
+        "struct.unpack"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_python/step5_bno055_imu",
+      "instructions": [
+        "Connect BNO055 to SDA (GPIO 2) & SCL (GPIO 3), Verify, and run on Pi."
+      ],
+      "tasks": [
+        {
+          "id": "s5_compile",
+          "label": "Verify IMU Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s5_upload",
+          "label": "Observe live Euler angles on Pi",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 5: BNO055 IMU over Linux I2C (/dev/i2c-1)\n\n# [STEP 5.1] Add imports, pins & configuration for Lesson 5\n\n# [STEP 5.2] Add hardware setup & helper functions\n\n# [STEP 5.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for BNO055 IMU over Linux I2C (/dev/i2c-1).",
+            "marker": "# [STEP 5.1] Add imports, pins & configuration for Lesson 5",
+            "code": "# Step 5 (Raspberry Pi Zero 2 W Python 3): BNO055 9-DOF IMU Telemetry (I2C1 GPIO 2/3)\nimport struct\nimport time\nfrom smbus2 import SMBus"
+          },
+          {
+            "id": "5.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 5.2] Add hardware setup & helper functions",
+            "code": "BNO055_ADDR = 0x28\nbus = SMBus(1)\nbus.write_byte_data(BNO055_ADDR, 0x3D, 0x0C)  # NDOF mode\ntime.sleep(0.03)\nprint(\"BNO055 Sensor Initialized Successfully!\")"
+          },
+          {
+            "id": "5.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 5.3] Add main control loop / telemetry output",
+            "code": "while True:\n    data = bytes(bus.read_i2c_block_data(BNO055_ADDR, 0x1A, 6))\n    h, r, p = struct.unpack(\"<hhh\", data)\n    print(f\"Heading: {h / 16.0:.1f} deg | Roll: {r / 16.0:.1f} deg | Pitch: {p / 16.0:.1f} deg\")\n    time.sleep(0.25)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step6",
+      "number": 6,
+      "title": "Verify Pi Wi-Fi & mDNS Hostname",
+      "duration": "10 min",
+      "summary": "Confirm your Pi's local IP address and .local hostname.",
+      "concepts": [
+        "socket.gethostname()",
+        "LAN IP Discovery"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_python/step6_wifi",
+      "instructions": [
+        "Load Step 6, Verify, and run on your Pi to print mysatellite.local and IP."
+      ],
+      "tasks": [
+        {
+          "id": "s6_compile",
+          "label": "Verify network script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s6_upload",
+          "label": "Confirm mysatellite.local IP",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 6: Verify Pi Wi-Fi & mDNS Hostname\n\n# [STEP 6.1] Add imports, pins & configuration for Lesson 6\n\n# [STEP 6.2] Add hardware setup & helper functions\n\n# [STEP 6.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "6.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Verify Pi Wi-Fi & mDNS Hostname.",
+            "marker": "# [STEP 6.1] Add imports, pins & configuration for Lesson 6",
+            "code": "# Step 6 (Raspberry Pi Zero 2 W Python 3): Verify Wi-Fi & mDNS Hostname\nimport socket\n\nhostname = socket.gethostname()"
+          },
+          {
+            "id": "6.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 6.2] Add hardware setup & helper functions",
+            "code": "s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ntry:\n    s.connect((\"8.8.8.8\", 80))\n    ip = s.getsockname()[0]\nfinally:"
+          },
+          {
+            "id": "6.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 6.3] Add main control loop / telemetry output",
+            "code": "s.close()\n\nprint(\"WiFi connected successfully!\")\nprint(\"Hostname:\", f\"{hostname}.local\")\nprint(\"IP Address:\", ip)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step7",
+      "number": 7,
+      "title": "Pi Zero 2 W Satellite API Server",
+      "duration": "20 min",
+      "summary": "Run the Python 3 asyncio HTTP + WebSocket server exposing the identical FSPA Satellite API.",
+      "concepts": [
+        "asyncio.start_server",
+        "WebSocket Protocol",
+        "Unified FSPA API"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_python/step7_satellite_api",
+      "instructions": [
+        "Load Step 7, Verify syntax, and run on your Pi (`sudo python3 main.py`)."
+      ],
+      "tasks": [
+        {
+          "id": "s7_compile",
+          "label": "Verify Satellite API Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s7_upload",
+          "label": "Start Satellite API server on Pi Zero 2 W",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 7: Pi Zero 2 W Satellite API Server\n\n# [STEP 7.1] Add imports, pins & configuration for Lesson 7\n\n# [STEP 7.2] Add hardware setup & helper functions\n\n# [STEP 7.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "7.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Pi Zero 2 W Satellite API Server.",
+            "marker": "# [STEP 7.1] Add imports, pins & configuration for Lesson 7",
+            "code": "# Step 7 (Raspberry Pi Zero 2 W Python 3): Standard FSPA Wireless Satellite API + WebSocket Server\n# Identical HTTP REST + WebSocket API to the ESP32 and Pico W builds!\n\nimport asyncio\nimport base64\nimport hashlib\nimport json\nimport struct\n\ntry:\n    from gpiozero import AngularServo, Motor\n    servo1 = AngularServo(12, min_angle=0, max_angle=180, min_pulse_width=0.0005, max_pulse_width=0.0024)\n    servo2 = AngularServo(13, min_angle=0, max_angle=180, min_pulse_width=0.0005, max_pulse_width=0.0024)\n    motors = [Motor(17, 27, pwm=True), Motor(22, 23, pwm=True), Motor(24, 25, pwm=True)]\nexcept Exception:\n    servo1 = servo2 = None\n    motors = [None, None, None]\n\ntry:\n    from smbus2 import SMBus\n    bus = SMBus(1)\n    bus.write_byte_data(0x28, 0x3D, 0x0C)\n    imu_online = True\nexcept Exception:\n    bus = None\n    imu_online = False\n\nstate = {\n    \"servo1\": 90,\n    \"servo2\": 90,\n    \"motors\": [0, 0, 0],\n    \"imu\": {\"connected\": imu_online, \"heading\": 0.0, \"roll\": 0.0, \"pitch\": 0.0},\n    \"config\": {\"imuIntervalMs\": 250, \"servoMoveIntervalMs\": 25, \"ledColor\": [0, 173, 181]},\n}\nws_clients = set()\n\ndef set_servo(sid, angle):\n    angle = max(0, min(180, int(angle)))\n    if sid == 1:\n        state[\"servo1\"] = angle\n        if servo1: servo1.angle = angle\n    elif sid == 2:\n        state[\"servo2\"] = angle\n        if servo2: servo2.angle = angle\n\ndef drive_motor(idx, speed):\n    speed = max(-255, min(255, int(speed)))\n    state[\"motors\"][idx] = speed\n    m = motors[idx]\n    if m is None:\n        return\n    if speed > 0: m.forward(speed / 255.0)\n    elif speed < 0: m.backward(abs(speed) / 255.0)\n    else: m.stop()\n\ndef estop():"
+          },
+          {
+            "id": "7.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 7.2] Add hardware setup & helper functions",
+            "code": "for i in range(3):\n        drive_motor(i, 0)\n\ndef handle_ws_cmd(msg):\n    if msg == \"ESTOP:ALL\":\n        estop()\n        return\n    parts = msg.split(\":\")\n    if parts[0] == \"SERVO\" and len(parts) == 4:\n        sid, val, sync = int(parts[1]), int(parts[2]), int(parts[3])\n        if sync == 1:\n            set_servo(1, val); set_servo(2, val)\n        else:\n            set_servo(sid, val)\n    elif parts[0] in (\"M1\", \"M2\", \"M3\") and len(parts) == 3:\n        idx = int(parts[0][1]) - 1\n        d, spd = parts[1], int(parts[2])\n        drive_motor(idx, spd if d == \"FWD\" else (-spd if d == \"REV\" else 0))\n\nasync def ws_send(writer, text):\n    data = text.encode()\n    hdr = bytearray([0x81])\n    if len(data) < 126:\n        hdr.append(len(data))\n    else:\n        hdr.append(126)\n        hdr.extend(struct.pack(\">H\", len(data)))\n    writer.write(hdr + data)\n    await writer.drain()\n\nasync def handle_client(reader, writer):\n    try:\n        req = await reader.read(4096)\n        if not req:\n            return\n        head, _, body = req.partition(b\"\\r\\n\\r\\n\")\n        lines = head.decode(errors=\"ignore\").split(\"\\r\\n\")\n        method, path, _ = lines[0].split(\" \", 2)\n        headers = {k.lower(): v.strip() for k, _, v in (l.partition(\":\") for l in lines[1:]) if _}\n\n        if path == \"/ws\" and \"sec-websocket-key\" in headers:\n            key = headers[\"sec-websocket-key\"] + \"258EAFA5-E914-47DA-95CA-C5AB0DC85B11\"\n            accept = base64.b64encode(hashlib.sha1(key.encode()).digest()).decode()\n            writer.write(\n                f\"HTTP/1.1 101 Switching Protocols\\r\\nUpgrade: websocket\\r\\nConnection: Upgrade\\r\\nSec-WebSocket-Accept: {accept}\\r\\n\\r\\n\".encode()\n            )\n            await writer.drain()\n            ws_clients.add(writer)\n            await ws_send(writer, f\"SERVO:{state['servo1']}:{state['servo2']}\")\n            while True:\n                hdr = await reader.readexactly(2)\n                length = hdr[1] & 0x7F\n                if length == 126:\n                    length = struct.unpack(\">H\", await reader.readexactly(2))[0]\n                mask = await reader.readexactly(4) if (hdr[1] & 0x80) else b\"\"\n                payload = bytearray(await reader.readexactly(length))\n                if mask:"
+          },
+          {
+            "id": "7.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 7.3] Add main control loop / telemetry output",
+            "code": "for i in range(length):\n                        payload[i] ^= mask[i % 4]\n                if (hdr[0] & 0x0F) == 8:\n                    break\n                handle_ws_cmd(payload.decode(errors=\"ignore\"))\n            return\n\n        if method == \"OPTIONS\":\n            resp_body, status = \"\", \"204 No Content\"\n        elif path == \"/api/status\":\n            resp_body, status = json.dumps({\n                \"device\": \"Raspberry Pi Zero 2 W (Python 3)\",\n                \"servos\": {\"servo1\": state[\"servo1\"], \"servo2\": state[\"servo2\"]},\n                \"motors\": {\"M1\": state[\"motors\"][0], \"M2\": state[\"motors\"][1], \"M3\": state[\"motors\"][2]},\n                \"imu\": state[\"imu\"],\n                \"config\": state[\"config\"],\n            }), \"200 OK\"\n        elif path == \"/api/estop\" and method == \"POST\":\n            estop()\n            resp_body, status = '{\"estop\":true}', \"200 OK\"\n        elif path == \"/api/config\" and method == \"POST\":\n            cfg = json.loads(body.decode())\n            state[\"config\"].update(cfg)\n            resp_body, status = json.dumps(state), \"200 OK\"\n        else:\n            resp_body, status = '{\"status\":\"online\",\"mode\":\"Pi Zero 2 W Python Satellite API\"}', \"200 OK\"\n\n        cors = \"Access-Control-Allow-Origin: *\\r\\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\\r\\nAccess-Control-Allow-Headers: Content-Type\\r\\n\"\n        writer.write(f\"HTTP/1.1 {status}\\r\\nContent-Type: application/json\\r\\n{cors}Content-Length: {len(resp_body)}\\r\\n\\r\\n{resp_body}\".encode())\n        await writer.drain()\n    except Exception:\n        pass\n    finally:\n        ws_clients.discard(writer)\n        writer.close()\n\nasync def imu_loop():\n    while True:\n        if state[\"imu\"][\"connected\"] and bus:\n            raw = bytes(bus.read_i2c_block_data(0x28, 0x1A, 6))\n            h, r, p = struct.unpack(\"<hhh\", raw)\n            state[\"imu\"][\"heading\"], state[\"imu\"][\"roll\"], state[\"imu\"][\"pitch\"] = h / 16.0, r / 16.0, p / 16.0\n            msg = f\"IMU:{h/16.0:.1f}:{r/16.0:.1f}:{p/16.0:.1f}\"\n            for w in list(ws_clients):\n                try:\n                    await ws_send(w, msg)\n                except Exception:\n                    ws_clients.discard(w)\n        await asyncio.sleep(state[\"config\"][\"imuIntervalMs\"] / 1000.0)\n\nasync def main():\n    srv = await asyncio.start_server(handle_client, \"0.0.0.0\", 80)\n    print(\"Satellite API & WebSocket server online on port 80!\")\n    async with srv:\n        await imu_loop()\n\nasyncio.run(main())"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step8",
+      "number": 8,
+      "title": "Local Web Control Panel & Hot Config",
+      "duration": "20 min",
+      "summary": "Control your Raspberry Pi Zero 2 W CubeSat from the exact same Local Web Control Panel!",
+      "concepts": [
+        "Cross-Hardware Web API",
+        "Live Telemetry",
+        "Zero-Reflash UI"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "web_panel",
+      "instructions": [
+        "Open the Web Control Panel and connect to mysatellite.local (or Pi IP)."
+      ],
+      "tasks": [
+        {
+          "id": "s8_connect",
+          "label": "Connect Local Web Panel to Pi Zero 2 W",
+          "autoCheck": "panel_connected"
+        },
+        {
+          "id": "s8_servos",
+          "label": "Test dual servos + Link Servos Together",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_motors",
+          "label": "Test motors & Emergency Stop All",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_hotcfg",
+          "label": "Update IMU interval via Hot Config API",
+          "autoCheck": "manual"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "appRepo": "YOUR_GITHUB_USERNAME/fspa-dev-studio",
+  "lessonsRepo": "YOUR_GITHUB_USERNAME/fspa-dev-studio",
+  "lessonsBranch": "main",
+  "lessonsSubpath": "curriculum",
+  "autoCheckOnStartup": true
+}

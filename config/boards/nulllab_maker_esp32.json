@@ -1,0 +1,82 @@
+{
+  "id": "nulllab_maker_esp32",
+  "name": "NULLLAB Maker-ESP32 (Kit Standard)",
+  "shortName": "Maker-ESP32",
+  "family": "ESP32",
+  "badge": "FSPA Kit Standard",
+  "connectionType": "usb_serial",
+  "supportedLanguages": ["cpp", "python"],
+  "description": "Official FSPA CubeSat Kit microcontroller featuring dual-core Wi-Fi/BLE ESP32, 4x onboard WS2812B RGB LEDs, and onboard 3-channel H-Bridge motor drivers.",
+  "fqbn": "esp32:esp32:esp32",
+  "uploadFqbnOptions": "UploadSpeed=115200",
+  "boardManagerUrl": "https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json",
+  "corePackage": "esp32:esp32",
+  "recommendedCoreVersion": "4.x",
+  "defaultBaud": 115200,
+  "uploadSpeed": 115200,
+  "usbSerial": {
+    "chip": "Silicon Labs CP210x USB-to-UART Bridge",
+    "vidPids": [
+      { "vid": "10C4", "pid": "EA60", "label": "CP2102/CP2104 USB to UART" },
+      { "vid": "10C4", "pid": "EA70", "label": "CP2105 Dual USB to UART" },
+      { "vid": "1A86", "pid": "7523", "label": "CH340 Fallback Serial" }
+    ],
+    "macPortHints": ["SLAB_USBtoUART", "usbserial", "wchusbserial"],
+    "driverDownloads": {
+      "darwin": {
+        "name": "CP210x VCP Driver (macOS)",
+        "url": "https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers",
+        "instructions": [
+          "Download 'CP210x Macintosh OS VCP Driver v6' from Silicon Labs.",
+          "Mount the DMG image and run the installer .pkg file.",
+          "Open System Settings > Privacy & Security and allow the Silicon Labs system extension if prompted.",
+          "Unplug and reconnect your Maker-ESP32 with a data-capable USB cable."
+        ]
+      },
+      "win32": {
+        "name": "CP210x Universal Windows Driver",
+        "url": "https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers",
+        "instructions": [
+          "Download 'CP210x Universal Windows Driver' from Silicon Labs.",
+          "Extract the ZIP archive, right-click 'silabser.inf', and choose Install (or run the setup executable).",
+          "Check Device Manager > Ports (COM & LPT) for 'Silicon Labs CP210x USB to UART Bridge (COMx)'.",
+          "Make sure you are using a data-capable USB cable, not a charge-only cable."
+        ]
+      }
+    }
+  },
+  "hardware": {
+    "onboardLeds": {
+      "type": "WS2812B",
+      "pin": 16,
+      "count": 4,
+      "notes": "4 onboard addressable RGB LEDs on GPIO 16"
+    },
+    "servos": [
+      { "id": "servo1", "name": "Servo 1 (Solar Panel A)", "pin": 26, "timer": 0, "minUs": 500, "maxUs": 2400 },
+      { "id": "servo2", "name": "Servo 2 (Solar Panel B)", "pin": 33, "timer": 1, "minUs": 500, "maxUs": 2400 }
+    ],
+    "motors": [
+      { "id": "M1", "name": "Motor 1 (H-Bridge M1)", "pinA": 27, "pinB": 13, "pwmHz": 5000, "resolutionBits": 8 },
+      { "id": "M2", "name": "Motor 2 (H-Bridge M2)", "pinA": 4, "pinB": 2, "pwmHz": 5000, "resolutionBits": 8 },
+      { "id": "M3", "name": "Motor 3 (H-Bridge M3)", "pinA": 17, "pinB": 12, "pwmHz": 5000, "resolutionBits": 8 }
+    ],
+    "i2c": {
+      "sda": 21,
+      "scl": 22,
+      "sensors": [
+        { "name": "Adafruit BNO055 9-DOF IMU", "address": "0x28", "notes": "Absolute orientation (Heading, Roll, Pitch)" }
+      ]
+    }
+  },
+  "vettedLibraries": [
+    "adafruit_neopixel",
+    "esp32servo",
+    "adafruit_unified_sensor",
+    "adafruit_bno055",
+    "wifimanager",
+    "esp_async_webserver",
+    "asynctcp",
+    "arduinojson"
+  ]
+}

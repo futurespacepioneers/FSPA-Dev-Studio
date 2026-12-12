@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSPA CubeSat Mission Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <header class="dash-header">
+      <div>
+        <h1>FSPA CubeSat Telemetry &amp; Control</h1>
+        <p class="subtitle">Local Web Panel — edit <code>web/index.html</code>, <code>style.css</code>, or <code>app.js</code> for instant hot-reload without reflashing!</p>
+      </div>
+      <div class="conn-pill" id="connStatus">Disconnected</div>
+    </header>
+
+    <button class="btn-estop" id="estopBtn">EMERGENCY STOP ALL MOTORS</button>
+
+    <div class="grid">
+      <!-- Live 9-DOF Attitude Telemetry -->
+      <section class="card">
+        <h2>BNO055 Attitude Telemetry</h2>
+        <div class="telemetry-row">
+          <div class="metric">
+            <span class="label">Heading</span>
+            <span class="value" id="valHeading">0.0&deg;</span>
+          </div>
+          <div class="metric">
+            <span class="label">Roll</span>
+            <span class="value" id="valRoll">0.0&deg;</span>
+          </div>
+          <div class="metric">
+            <span class="label">Pitch</span>
+            <span class="value" id="valPitch">0.0&deg;</span>
+          </div>
+        </div>
+        <div class="horizon-wrap">
+          <div class="horizon-disc" id="horizonDisc">
+            <div class="horizon-line"></div>
+          </div>
+          <span class="horizon-caption">Live Attitude Indicator</span>
+        </div>
+      </section>
+
+      <!-- Hot Config via /api/config (no ESP32 reflash!) -->
+      <section class="card">
+        <h2>Hot Configuration API</h2>
+        <p class="hint">Changes update the ESP32 live over <code>POST /api/config</code>.</p>
+        <div class="form-row">
+          <label for="imuRate">IMU Stream Interval (ms)</label>
+          <input type="number" id="imuRate" min="50" max="2000" step="50" value="250" />
+        </div>
+        <div class="form-row">
+          <label for="servoDelay">Servo Smooth Step (ms)</label>
+          <input type="number" id="servoDelay" min="5" max="200" step="5" value="25" />
+        </div>
+        <div class="form-row">
+          <label for="ledColorPicker">Status RGB LEDs (GPIO 16)</label>
+          <input type="color" id="ledColorPicker" value="#00adb5" />
+        </div>
+        <button class="btn-primary" id="applyConfigBtn">Apply Live Config</button>
+      </section>
+
+      <!-- Dual Servo Controls -->
+      <section class="card">
+        <h2>Solar Panel Servos</h2>
+        <label class="checkbox-row">
+          <input type="checkbox" id="syncCheckbox" />
+          Link Servos Together
+        </label>
+
+        <div class="control-block">
+          <div class="control-title">
+            <span>Servo 1 (Pin 26)</span>
+            <strong id="val1">90&deg;</strong>
+          </div>
+          <input type="range" min="0" max="180" value="90" id="servo1" />
+        </div>
+
+        <div class="control-block">
+          <div class="control-title">
+            <span>Servo 2 (Pin 33)</span>
+            <strong id="val2">90&deg;</strong>
+          </div>
+          <input type="range" min="0" max="180" value="90" id="servo2" />
+        </div>
+      </section>
+
+      <!-- H-Bridge DC Motors M1, M2, M3 -->
+      <section class="card motors-card">
+        <h2>DC Reaction / Drive Motors</h2>
+        <div class="motor-grid">
+          <div class="motor-box" data-motor="M1">
+            <div class="control-title"><span>Motor 1 (M1)</span><strong id="valM1">200</strong></div>
+            <input type="range" min="0" max="255" value="200" id="m1Speed" />
+            <div class="btn-row">
+              <button class="btn-preset" data-speed="64">25%</button>
+              <button class="btn-preset" data-speed="128">50%</button>
+              <button class="btn-preset" data-speed="191">75%</button>
+              <button class="btn-preset" data-speed="255">100%</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn-fwd" data-dir="FWD">Forward</button>
+              <button class="btn-stop" data-dir="STOP">Stop</button>
+              <button class="btn-rev" data-dir="REV">Reverse</button>
+            </div>
+          </div>
+
+          <div class="motor-box" data-motor="M2">
+            <div class="control-title"><span>Motor 2 (M2)</span><strong id="valM2">200</strong></div>
+            <input type="range" min="0" max="255" value="200" id="m2Speed" />
+            <div class="btn-row">
+              <button class="btn-preset" data-speed="64">25%</button>
+              <button class="btn-preset" data-speed="128">50%</button>
+              <button class="btn-preset" data-speed="191">75%</button>
+              <button class="btn-preset" data-speed="255">100%</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn-fwd" data-dir="FWD">Forward</button>
+              <button class="btn-stop" data-dir="STOP">Stop</button>
+              <button class="btn-rev" data-dir="REV">Reverse</button>
+            </div>
+          </div>
+
+          <div class="motor-box" data-motor="M3">
+            <div class="control-title"><span>Motor 3 (M3)</span><strong id="valM3">200</strong></div>
+            <input type="range" min="0" max="255" value="200" id="m3Speed" />
+            <div class="btn-row">
+              <button class="btn-preset" data-speed="64">25%</button>
+              <button class="btn-preset" data-speed="128">50%</button>
+              <button class="btn-preset" data-speed="191">75%</button>
+              <button class="btn-preset" data-speed="255">100%</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn-fwd" data-dir="FWD">Forward</button>
+              <button class="btn-stop" data-dir="STOP">Stop</button>
+              <button class="btn-rev" data-dir="REV">Reverse</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

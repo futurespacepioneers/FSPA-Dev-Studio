@@ -1,0 +1,76 @@
+{
+  "id": "raspberry_pi_pico_w",
+  "name": "Raspberry Pi Pico W",
+  "shortName": "Pico W",
+  "family": "Raspberry Pi",
+  "badge": "RP2040 Wi-Fi",
+  "connectionType": "usb_serial",
+  "supportedLanguages": ["python", "cpp"],
+  "description": "Compact RP2040 dual-core microcontroller with onboard CYW43439 Wi-Fi, ideal for learning MicroPython or Arduino-Pico C++ CubeSat control.",
+  "fqbn": "rp2040:rp2040:rpipicow",
+  "boardManagerUrl": "https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json",
+  "corePackage": "rp2040:rp2040",
+  "recommendedCoreVersion": "4.x",
+  "defaultBaud": 115200,
+  "uploadSpeed": 115200,
+  "usbSerial": {
+    "chip": "RP2040 USB CDC Serial / UF2 Bootloader",
+    "vidPids": [
+      { "vid": "2E8A", "pid": "0005", "label": "Raspberry Pi Pico MicroPython CDC" },
+      { "vid": "2E8A", "pid": "000A", "label": "Raspberry Pi Pico Arduino CDC" },
+      { "vid": "2E8A", "pid": "0003", "label": "RP2040 UF2 Bootloader" }
+    ],
+    "macPortHints": ["usbmodem", "Pico"],
+    "driverDownloads": {
+      "darwin": {
+        "name": "macOS Built-in USB CDC (No extra driver needed)",
+        "url": "https://www.raspberrypi.com/documentation/microcontrollers/micropython.html",
+        "instructions": [
+          "macOS natively recognizes the Raspberry Pi Pico W USB serial port (/dev/cu.usbmodem*).",
+          "For MicroPython: hold BOOTSEL while plugging in USB, then copy the Pico W MicroPython .uf2 file onto the RPI-RP2 drive.",
+          "For Arduino C++: Arduino-Pico installs automatically when you install the RP2040 core.",
+          "Make sure you use a data-capable Micro-USB cable."
+        ]
+      },
+      "win32": {
+        "name": "Windows USB CDC / RPI-RP2 UF2",
+        "url": "https://www.raspberrypi.com/documentation/microcontrollers/micropython.html",
+        "instructions": [
+          "Windows 10/11 automatically mounts USB CDC COM ports for Pico W once MicroPython or Arduino firmware is flashed.",
+          "First-time MicroPython setup: hold BOOTSEL while plugging in USB to mount RPI-RP2, then drop the Pico W .uf2 firmware onto it.",
+          "Check Device Manager > Ports (COM & LPT) for 'USB Serial Device (COMx)'."
+        ]
+      }
+    }
+  },
+  "hardware": {
+    "onboardLeds": {
+      "type": "CYW43 Onboard LED / NeoPixel GP16",
+      "pin": 16,
+      "count": 4,
+      "notes": "Onboard LED ('LED') plus optional WS2812B strip on GP16"
+    },
+    "servos": [
+      { "id": "servo1", "name": "Servo 1 (Solar Panel A)", "pin": 14, "timer": 0, "minUs": 500, "maxUs": 2400 },
+      { "id": "servo2", "name": "Servo 2 (Solar Panel B)", "pin": 15, "timer": 1, "minUs": 500, "maxUs": 2400 }
+    ],
+    "motors": [
+      { "id": "M1", "name": "Motor 1 (H-Bridge M1)", "pinA": 18, "pinB": 19, "pwmHz": 5000, "resolutionBits": 8 },
+      { "id": "M2", "name": "Motor 2 (H-Bridge M2)", "pinA": 20, "pinB": 21, "pwmHz": 5000, "resolutionBits": 8 },
+      { "id": "M3", "name": "Motor 3 (H-Bridge M3)", "pinA": 6, "pinB": 7, "pwmHz": 5000, "resolutionBits": 8 }
+    ],
+    "i2c": {
+      "sda": 4,
+      "scl": 5,
+      "sensors": [
+        { "name": "Adafruit BNO055 9-DOF IMU", "address": "0x28", "notes": "I2C0 GP4 (SDA) / GP5 (SCL)" }
+      ]
+    }
+  },
+  "vettedLibraries": [
+    "adafruit_neopixel",
+    "adafruit_unified_sensor",
+    "adafruit_bno055",
+    "arduinojson"
+  ]
+}

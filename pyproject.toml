@@ -1,0 +1,9 @@
+[project]
+name = "fspa-dev-studio"
+version = "0.1.0"
+description = "Future Space Pioneers Academy CubeSat Desktop IDE"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

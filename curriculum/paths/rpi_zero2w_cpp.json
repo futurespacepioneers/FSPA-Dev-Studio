@@ -1,0 +1,390 @@
+{
+  "title": "Raspberry Pi Zero 2 W \u2022 C++ Path",
+  "subtitle": "Build a lightweight Linux C++ telemetry and actuator API server on Raspberry Pi Zero 2 W",
+  "lessons": [
+    {
+      "id": "step1",
+      "number": 1,
+      "title": "Pi OS, g++ Toolchain & SSH Setup",
+      "duration": "15 min",
+      "summary": "Set up Raspberry Pi OS with `g++`, I2C enabled, and `mysatellite.local` mDNS.",
+      "concepts": [
+        "Raspberry Pi OS",
+        "g++ Compiler",
+        "mDNS & SSH"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": null,
+      "instructions": [
+        "Flash Raspberry Pi OS with hostname 'mysatellite' and SSH enabled.",
+        "On the Pi run: sudo apt update && sudo apt install -y g++ i2c-tools."
+      ],
+      "tasks": [
+        {
+          "id": "s1_driver",
+          "label": "Pi OS & SSH setup verified",
+          "autoCheck": "driver_ready"
+        },
+        {
+          "id": "s1_port",
+          "label": "g++ and I2C enabled on Raspberry Pi",
+          "autoCheck": "manual"
+        }
+      ]
+    },
+    {
+      "id": "step2",
+      "number": 2,
+      "title": "Hello World: C++ Telemetry Check",
+      "duration": "10 min",
+      "summary": "Write and verify your first C++ program for Pi Zero 2 W.",
+      "concepts": [
+        "std::cout",
+        "std::this_thread"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_cpp/step2_rgb_blink",
+      "instructions": [
+        "Load Step 2, Verify syntax, and compile with `g++ -O2 main.cpp -o check` on the Pi."
+      ],
+      "tasks": [
+        {
+          "id": "s2_compile",
+          "label": "Verify C++ syntax",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s2_upload",
+          "label": "Run compiled binary on Pi",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 2: Hello World: C++ Telemetry Check\n\n// [STEP 2.1] Add imports, pins & configuration for Lesson 2\n\n// [STEP 2.2] Add hardware setup & helper functions\n\n// [STEP 2.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Hello World: C++ Telemetry Check.",
+            "marker": "// [STEP 2.1] Add imports, pins & configuration for Lesson 2",
+            "code": "// Step 2 (Raspberry Pi Zero 2 W C++): Console Telemetry & GPIO Status Check\n#include <chrono>\n#include <iostream>\n#include <thread>"
+          },
+          {
+            "id": "2.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 2.2] Add hardware setup & helper functions",
+            "code": "int main() {\n  std::cout << \"Pi Zero 2 W System Check: Ready!\" << std::endl;\n  for (int i = 0; i < 6; ++i) {"
+          },
+          {
+            "id": "2.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 2.3] Add main control loop / telemetry output",
+            "code": "std::cout << \"Status LED: \" << ((i % 2 == 0) ? \"ON\" : \"OFF\") << std::endl;\n    std::this_thread::sleep_for(std::chrono::seconds(1));\n  }\n  return 0;\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step3",
+      "number": 3,
+      "title": "Servo PWM Timing in C++",
+      "duration": "15 min",
+      "summary": "Calculate 50Hz servo nanosecond pulse widths for GPIO 12 & 13.",
+      "concepts": [
+        "Nanosecond PWM",
+        "Clamping Angles"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_cpp/step3_servo_sweep",
+      "instructions": [
+        "Load Step 3, Verify, and test on your Pi."
+      ],
+      "tasks": [
+        {
+          "id": "s3_compile",
+          "label": "Verify Step 3 C++ code",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s3_upload",
+          "label": "Run servo sweep on Pi",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 3: Servo PWM Timing in C++\n\n// [STEP 3.1] Add imports, pins & configuration for Lesson 3\n\n// [STEP 3.2] Add hardware setup & helper functions\n\n// [STEP 3.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Servo PWM Timing in C++.",
+            "marker": "// [STEP 3.1] Add imports, pins & configuration for Lesson 3",
+            "code": "// Step 3 (Raspberry Pi Zero 2 W C++): Servo PWM Duty Calculation (GPIO 12 & 13)\n#include <algorithm>\n#include <chrono>\n#include <iostream>\n#include <thread>"
+          },
+          {
+            "id": "3.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 3.2] Add hardware setup & helper functions",
+            "code": "int angleToPulseNs(int angle) {\n  int clamped = std::max(0, std::min(180, angle));\n  return 500000 + (clamped * 1900000) / 180;\n}\n\nint main() {"
+          },
+          {
+            "id": "3.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 3.3] Add main control loop / telemetry output",
+            "code": "std::cout << \"Sweeping servos (GPIO 12 & 13)...\" << std::endl;\n  for (int pos = 0; pos <= 180; pos += 10) {\n    std::cout << \"Angle: \" << pos << \" deg -> \" << angleToPulseNs(pos) << \" ns\" << std::endl;\n    std::this_thread::sleep_for(std::chrono::milliseconds(50));\n  }\n  return 0;\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step4",
+      "number": 4,
+      "title": "DC Motor H-Bridge Logic in C++",
+      "duration": "15 min",
+      "summary": "Implement signed speed control (-255..255) for H-Bridge channels.",
+      "concepts": [
+        "Signed Speed Control",
+        "H-Bridge Safety"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_cpp/step4_dc_motors",
+      "instructions": [
+        "Load Step 4, Verify, and run on your Pi."
+      ],
+      "tasks": [
+        {
+          "id": "s4_compile",
+          "label": "Verify Step 4 C++ code",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s4_upload",
+          "label": "Run motor logic on Pi",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 4: DC Motor H-Bridge Logic in C++\n\n// [STEP 4.1] Add imports, pins & configuration for Lesson 4\n\n// [STEP 4.2] Add hardware setup & helper functions\n\n// [STEP 4.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for DC Motor H-Bridge Logic in C++.",
+            "marker": "// [STEP 4.1] Add imports, pins & configuration for Lesson 4",
+            "code": "// Step 4 (Raspberry Pi Zero 2 W C++): DC Motor H-Bridge Control Logic\n#include <algorithm>\n#include <iostream>\n\nvoid driveMotor(int motorId, int speed) {\n  int clamped = std::max(-255, std::min(255, speed));"
+          },
+          {
+            "id": "4.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 4.2] Add hardware setup & helper functions",
+            "code": "if (clamped > 0) std::cout << \"M\" << motorId << \" Forward speed=\" << clamped << std::endl;\n  else if (clamped < 0) std::cout << \"M\" << motorId << \" Reverse speed=\" << -clamped << std::endl;\n  else std::cout << \"M\" << motorId << \" Stop\" << std::endl;\n}\n\nint main() {"
+          },
+          {
+            "id": "4.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 4.3] Add main control loop / telemetry output",
+            "code": "std::cout << \"Testing Motor 1 Forward and Reverse...\" << std::endl;\n  driveMotor(1, 191);\n  driveMotor(1, 0);\n  driveMotor(1, -191);\n  driveMotor(1, 0);\n  return 0;\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step5",
+      "number": 5,
+      "title": "BNO055 I2C Reader (/dev/i2c-1)",
+      "duration": "15 min",
+      "summary": "Open `/dev/i2c-1` in Linux C++ and decode BNO055 Euler angles.",
+      "concepts": [
+        "linux/i2c-dev.h",
+        "ioctl I2C_SLAVE",
+        "Bitwise Decoding"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_cpp/step5_bno055_imu",
+      "instructions": [
+        "Load Step 5, Verify, compile on Pi, and read BNO055 angles."
+      ],
+      "tasks": [
+        {
+          "id": "s5_compile",
+          "label": "Verify Step 5 C++ code",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s5_upload",
+          "label": "Observe live BNO055 angles on Pi",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 5: BNO055 I2C Reader (/dev/i2c-1)\n\n// [STEP 5.1] Add imports, pins & configuration for Lesson 5\n\n// [STEP 5.2] Add hardware setup & helper functions\n\n// [STEP 5.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for BNO055 I2C Reader (/dev/i2c-1).",
+            "marker": "// [STEP 5.1] Add imports, pins & configuration for Lesson 5",
+            "code": "// Step 5 (Raspberry Pi Zero 2 W C++): BNO055 I2C Reader (/dev/i2c-1, Address 0x28)\n#include <cstdint>\n#include <fcntl.h>\n#include <iostream>\n#include <linux/i2c-dev.h>\n#include <sys/ioctl.h>\n#include <unistd.h>\n\nint main() {\n  int fd = open(\"/dev/i2c-1\", O_RDWR);\n  if (fd < 0 || ioctl(fd, I2C_SLAVE, 0x28) < 0) {"
+          },
+          {
+            "id": "5.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 5.2] Add hardware setup & helper functions",
+            "code": "std::cerr << \"BNO055 not detected on /dev/i2c-1 (0x28)\" << std::endl;\n    return 1;\n  }\n  uint8_t mode[2] = {0x3D, 0x0C}; // NDOF mode\n  write(fd, mode, 2);\n  usleep(30000);\n  std::cout << \"BNO055 Sensor Initialized Successfully!\" << std::endl;\n\n  uint8_t reg = 0x1A;\n  uint8_t buf[6];\n  for (int i = 0; i < 20; ++i) {"
+          },
+          {
+            "id": "5.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 5.3] Add main control loop / telemetry output",
+            "code": "write(fd, &reg, 1);\n    if (read(fd, buf, 6) == 6) {\n      int16_t h = (int16_t)(buf[0] | (buf[1] << 8));\n      int16_t r = (int16_t)(buf[2] | (buf[3] << 8));\n      int16_t p = (int16_t)(buf[4] | (buf[5] << 8));\n      std::cout << \"Heading: \" << h / 16.0 << \" | Roll: \" << r / 16.0 << \" | Pitch: \" << p / 16.0 << std::endl;\n    }\n    usleep(250000);\n  }\n  close(fd);\n  return 0;\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step6",
+      "number": 6,
+      "title": "Network Hostname Check",
+      "duration": "10 min",
+      "summary": "Verify `mysatellite.local` hostname resolution in C++.",
+      "concepts": [
+        "gethostname()",
+        "mDNS"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_cpp/step6_wifi",
+      "instructions": [
+        "Load Step 6, Verify, and run on your Pi."
+      ],
+      "tasks": [
+        {
+          "id": "s6_compile",
+          "label": "Verify Step 6 C++ code",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s6_upload",
+          "label": "Confirm hostname on Pi",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 6: Network Hostname Check\n\n// [STEP 6.1] Add imports, pins & configuration for Lesson 6\n\n// [STEP 6.2] Add hardware setup & helper functions\n\n// [STEP 6.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "6.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Network Hostname Check.",
+            "marker": "// [STEP 6.1] Add imports, pins & configuration for Lesson 6",
+            "code": "// Step 6 (Raspberry Pi Zero 2 W C++): Network & Hostname Check\n#include <iostream>\n#include <unistd.h>"
+          },
+          {
+            "id": "6.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 6.2] Add hardware setup & helper functions",
+            "code": "int main() {\n  char hostname[128];"
+          },
+          {
+            "id": "6.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 6.3] Add main control loop / telemetry output",
+            "code": "gethostname(hostname, sizeof(hostname));\n  std::cout << \"WiFi connected! Hostname: \" << hostname << \".local\" << std::endl;\n  return 0;\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step7",
+      "number": 7,
+      "title": "POSIX C++ Satellite API Server",
+      "duration": "20 min",
+      "summary": "Build a fast C++ HTTP API server exposing `/api/status` and `/api/estop` with CORS headers.",
+      "concepts": [
+        "POSIX Sockets",
+        "HTTP/1.1 CORS",
+        "Unified FSPA API"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "rpi_zero2w_cpp/step7_satellite_api",
+      "instructions": [
+        "Load Step 7, Verify, and compile/run with `sudo g++ -O2 main.cpp -o sat && sudo ./sat`."
+      ],
+      "tasks": [
+        {
+          "id": "s7_compile",
+          "label": "Verify Step 7 C++ code",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s7_upload",
+          "label": "Run C++ Satellite API on Pi",
+          "autoCheck": "manual"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 7: POSIX C++ Satellite API Server\n\n// [STEP 7.1] Add imports, pins & configuration for Lesson 7\n\n// [STEP 7.2] Add hardware setup & helper functions\n\n// [STEP 7.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "7.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for POSIX C++ Satellite API Server.",
+            "marker": "// [STEP 7.1] Add imports, pins & configuration for Lesson 7",
+            "code": "// Step 7 (Raspberry Pi Zero 2 W C++): POSIX HTTP Satellite API Server (Port 80)\n#include <arpa/inet.h>\n#include <cstring>\n#include <iostream>\n#include <netinet/in.h>\n#include <sstream>\n#include <string>\n#include <sys/socket.h>\n#include <unistd.h>\n\nint servo1Angle = 90, servo2Angle = 90;\nint motors[3] = {0, 0, 0};\n\nstd::string buildStatusJson() {\n  std::ostringstream ss;\n  ss << \"{\\\"device\\\":\\\"Raspberry Pi Zero 2 W (C++)\\\",\"\n     << \"\\\"servos\\\":{\\\"servo1\\\":\" << servo1Angle << \",\\\"servo2\\\":\" << servo2Angle << \"},\"\n     << \"\\\"motors\\\":{\\\"M1\\\":\" << motors[0] << \",\\\"M2\\\":\" << motors[1] << \",\\\"M3\\\":\" << motors[2] << \"},\"\n     << \"\\\"imu\\\":{\\\"connected\\\":false,\\\"heading\\\":0.0,\\\"roll\\\":0.0,\\\"pitch\\\":0.0},\"\n     << \"\\\"config\\\":{\\\"imuIntervalMs\\\":250,\\\"servoMoveIntervalMs\\\":25}}\";\n  return ss.str();"
+          },
+          {
+            "id": "7.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 7.2] Add hardware setup & helper functions",
+            "code": "}\n\nint main() {\n  int srv = socket(AF_INET, SOCK_STREAM, 0);\n  int opt = 1;\n  setsockopt(srv, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));\n\n  sockaddr_in addr{};\n  addr.sin_family = AF_INET;\n  addr.sin_addr.s_addr = INADDR_ANY;\n  addr.sin_port = htons(80);\n  if (bind(srv, (sockaddr*)&addr, sizeof(addr)) < 0) {\n    std::cerr << \"Bind failed on port 80 (run with sudo).\" << std::endl;\n    return 1;\n  }\n  listen(srv, 8);\n  std::cout << \"Satellite API server online on port 80!\" << std::endl;\n\n  while (true) {\n    int client = accept(srv, nullptr, nullptr);\n    if (client < 0) continue;"
+          },
+          {
+            "id": "7.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 7.3] Add main control loop / telemetry output",
+            "code": "char buf[2048]{};\n    read(client, buf, sizeof(buf) - 1);\n    std::string req(buf);\n    std::string body = buildStatusJson();\n    if (req.find(\"POST /api/estop\") == 0) {\n      motors[0] = motors[1] = motors[2] = 0;\n      body = \"{\\\"estop\\\":true}\";\n    }\n    std::ostringstream resp;\n    resp << \"HTTP/1.1 200 OK\\r\\n\"\n         << \"Content-Type: application/json\\r\\n\"\n         << \"Access-Control-Allow-Origin: *\\r\\n\"\n         << \"Access-Control-Allow-Methods: GET, POST, OPTIONS\\r\\n\"\n         << \"Access-Control-Allow-Headers: Content-Type\\r\\n\"\n         << \"Content-Length: \" << body.size() << \"\\r\\n\\r\\n\"\n         << body;\n    std::string out = resp.str();\n    send(client, out.c_str(), out.size(), 0);\n    close(client);\n  }\n  return 0;\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step8",
+      "number": 8,
+      "title": "Local Web Control Panel",
+      "duration": "20 min",
+      "summary": "Connect the Local Web Control Panel to your C++ server on Raspberry Pi Zero 2 W.",
+      "concepts": [
+        "Cross-Language API",
+        "Zero-Reflash UI"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "web_panel",
+      "instructions": [
+        "Open the Web Control Panel and connect to mysatellite.local or Pi IP."
+      ],
+      "tasks": [
+        {
+          "id": "s8_connect",
+          "label": "Connect Local Web Panel to Pi Zero 2 W",
+          "autoCheck": "panel_connected"
+        },
+        {
+          "id": "s8_motors",
+          "label": "Test Emergency Stop All endpoint",
+          "autoCheck": "manual"
+        }
+      ]
+    }
+  ]
+}

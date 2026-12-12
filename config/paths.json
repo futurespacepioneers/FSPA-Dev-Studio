@@ -1,0 +1,80 @@
+{
+  "languages": [
+    {
+      "id": "cpp",
+      "name": "C++",
+      "badge": "High Performance / Native Firmware",
+      "fileExtension": ".ino",
+      "description": "Write embedded C++ sketches (Arduino workflow) or Linux C++ servers with direct hardware timer and memory control."
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "badge": "Beginner-Friendly / MicroPython & Python 3",
+      "fileExtension": ".py",
+      "description": "Write clean, readable Python (MicroPython on ESP32/Pico W or Python 3 on Raspberry Pi Zero 2 W) to build the exact same Wireless Satellite API."
+    }
+  ],
+  "paths": [
+    {
+      "id": "nulllab_maker_esp32__cpp",
+      "boardId": "nulllab_maker_esp32",
+      "languageId": "cpp",
+      "title": "Maker-ESP32 • C++ (Arduino)",
+      "runner": "arduino_cli",
+      "recommended": true,
+      "summary": "The classic FSPA Part 1 C++ path using Arduino sketches, hardware LEDC PWM, BNO055 I2C, WiFiManager, and AsyncWebServer.",
+      "lessonsFile": "curriculum/lessons.json"
+    },
+    {
+      "id": "nulllab_maker_esp32__python",
+      "boardId": "nulllab_maker_esp32",
+      "languageId": "python",
+      "title": "Maker-ESP32 • Python (MicroPython)",
+      "runner": "micropython",
+      "recommended": false,
+      "summary": "Program the exact same NULLLAB Maker-ESP32 hardware using MicroPython (`machine.PWM`, `neopixel`, `I2C`, and an async HTTP/WebSocket API).",
+      "lessonsFile": "curriculum/paths/esp32_python.json"
+    },
+    {
+      "id": "raspberry_pi_pico_w__python",
+      "boardId": "raspberry_pi_pico_w",
+      "languageId": "python",
+      "title": "Raspberry Pi Pico W • Python (MicroPython)",
+      "runner": "micropython",
+      "recommended": true,
+      "summary": "Build the CubeSat Wireless API in MicroPython on the RP2040 Pico W with hardware PWM servos, H-bridge motors, BNO055 I2C, and WebSockets.",
+      "lessonsFile": "curriculum/paths/pico_w_python.json"
+    },
+    {
+      "id": "raspberry_pi_pico_w__cpp",
+      "boardId": "raspberry_pi_pico_w",
+      "languageId": "cpp",
+      "title": "Raspberry Pi Pico W • C++ (Arduino-Pico)",
+      "runner": "arduino_cli",
+      "recommended": false,
+      "summary": "Use the Arduino C++ workflow on Raspberry Pi Pico W (`rp2040:rp2040:rpipicow`) to expose the standard FSPA Satellite HTTP + WebSocket API.",
+      "lessonsFile": "curriculum/paths/pico_w_cpp.json"
+    },
+    {
+      "id": "raspberry_pi_zero_2w__python",
+      "boardId": "raspberry_pi_zero_2w",
+      "languageId": "python",
+      "title": "Raspberry Pi Zero 2 W • Python 3",
+      "runner": "rpi_python",
+      "recommended": true,
+      "summary": "Build the CubeSat Wireless API on Linux using Python 3, `gpiozero`, `smbus2`, and an async HTTP/WebSocket server compatible with the local Web Panel.",
+      "lessonsFile": "curriculum/paths/rpi_zero2w_python.json"
+    },
+    {
+      "id": "raspberry_pi_zero_2w__cpp",
+      "boardId": "raspberry_pi_zero_2w",
+      "languageId": "cpp",
+      "title": "Raspberry Pi Zero 2 W • C++",
+      "runner": "rpi_cpp",
+      "recommended": false,
+      "summary": "Build a lightweight POSIX/Linux C++ telemetry & actuator API server on Raspberry Pi Zero 2 W targeting the standard FSPA Web Control Panel.",
+      "lessonsFile": "curriculum/paths/rpi_zero2w_cpp.json"
+    }
+  ]
+}

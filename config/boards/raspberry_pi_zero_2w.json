@@ -1,0 +1,71 @@
+{
+  "id": "raspberry_pi_zero_2w",
+  "name": "Raspberry Pi Zero 2 W / Zero W",
+  "shortName": "Pi Zero 2 W",
+  "family": "Raspberry Pi",
+  "badge": "Linux SBC Wi-Fi",
+  "connectionType": "network_ssh",
+  "supportedLanguages": ["python", "cpp"],
+  "description": "Full Linux single-board computer with Wi-Fi and 40-pin GPIO header. Great for building the CubeSat Wireless API in Python 3 or C++ over SSH.",
+  "fqbn": "linux:arm64:rpizero2w",
+  "boardManagerUrl": "",
+  "corePackage": "linux:rpi",
+  "recommendedCoreVersion": "Bookworm",
+  "defaultBaud": 115200,
+  "uploadSpeed": 115200,
+  "usbSerial": {
+    "chip": "Wi-Fi Network / SSH (or USB Gadget Ethernet)",
+    "vidPids": [
+      { "vid": "0525", "pid": "A4A2", "label": "Raspberry Pi USB Ethernet/RNDIS Gadget" },
+      { "vid": "10C4", "pid": "EA60", "label": "Optional UART Serial Console" }
+    ],
+    "macPortHints": ["usbmodem", "SLAB_USBtoUART"],
+    "driverDownloads": {
+      "darwin": {
+        "name": "Raspberry Pi Imager + mDNS (.local)",
+        "url": "https://www.raspberrypi.com/software/",
+        "instructions": [
+          "Flash Raspberry Pi OS Lite using Raspberry Pi Imager and enable SSH + your Wi-Fi network in OS Customization.",
+          "Set the Pi hostname to 'mysatellite' so it appears on your classroom Wi-Fi as mysatellite.local.",
+          "Enable I2C in 'sudo raspi-config' -> Interface Options -> I2C for the BNO055 orientation sensor.",
+          "Connect via Wi-Fi / SSH or plug into USB Gadget mode and verify mysatellite.local resolves."
+        ]
+      },
+      "win32": {
+        "name": "Raspberry Pi Imager + Bonjour / mDNS",
+        "url": "https://www.raspberrypi.com/software/",
+        "instructions": [
+          "Flash Raspberry Pi OS Lite using Raspberry Pi Imager and pre-configure Wi-Fi + SSH + hostname 'mysatellite'.",
+          "Enable I2C in 'sudo raspi-config' -> Interface Options -> I2C.",
+          "Windows 10/11 resolves 'mysatellite.local' automatically on the same Wi-Fi (or use the Pi's IP address).",
+          "Use 'Verify' in FSPA Dev Studio to check your Python/C++ syntax, then deploy or run on your Pi over SSH."
+        ]
+      }
+    }
+  },
+  "hardware": {
+    "onboardLeds": {
+      "type": "WS2812B / Status GPIO",
+      "pin": 18,
+      "count": 4,
+      "notes": "GPIO 18 (PWM0) for status NeoPixels"
+    },
+    "servos": [
+      { "id": "servo1", "name": "Servo 1 (Solar Panel A)", "pin": 12, "timer": 0, "minUs": 500, "maxUs": 2400 },
+      { "id": "servo2", "name": "Servo 2 (Solar Panel B)", "pin": 13, "timer": 1, "minUs": 500, "maxUs": 2400 }
+    ],
+    "motors": [
+      { "id": "M1", "name": "Motor 1 (H-Bridge M1)", "pinA": 17, "pinB": 27, "pwmHz": 5000, "resolutionBits": 8 },
+      { "id": "M2", "name": "Motor 2 (H-Bridge M2)", "pinA": 22, "pinB": 23, "pwmHz": 5000, "resolutionBits": 8 },
+      { "id": "M3", "name": "Motor 3 (H-Bridge M3)", "pinA": 24, "pinB": 25, "pwmHz": 5000, "resolutionBits": 8 }
+    ],
+    "i2c": {
+      "sda": 2,
+      "scl": 3,
+      "sensors": [
+        { "name": "Adafruit BNO055 9-DOF IMU", "address": "0x28", "notes": "I2C1 GPIO 2 (SDA) / GPIO 3 (SCL)" }
+      ]
+    }
+  },
+  "vettedLibraries": []
+}

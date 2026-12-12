@@ -1,0 +1,433 @@
+{
+  "title": "Maker-ESP32 \u2022 Python (MicroPython) Path",
+  "subtitle": "Control CubeSat hardware and build the standard Wireless Satellite API in MicroPython",
+  "lessons": [
+    {
+      "id": "step1",
+      "number": 1,
+      "title": "Board, CP210x Driver & MicroPython Setup",
+      "duration": "10 min",
+      "summary": "Verify your Silicon Labs CP210x driver and connect your NULLLAB Maker-ESP32 over USB.",
+      "concepts": [
+        "CP210x USB Driver",
+        "MicroPython REPL",
+        "Serial Port Selection"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": null,
+      "instructions": [
+        "Verify the CP210x USB-to-Serial driver is installed for your OS.",
+        "Ensure MicroPython firmware is flashed on your Maker-ESP32 (or flash via esptool).",
+        "Plug in your Maker-ESP32 and select its serial port in the toolbar."
+      ],
+      "tasks": [
+        {
+          "id": "s1_driver",
+          "label": "CP210x USB-to-Serial driver verified",
+          "autoCheck": "driver_ready"
+        },
+        {
+          "id": "s1_port",
+          "label": "Maker-ESP32 serial port selected in toolbar",
+          "autoCheck": "port_selected"
+        }
+      ]
+    },
+    {
+      "id": "step2",
+      "number": 2,
+      "title": "Hello World: NeoPixel RGB LEDs",
+      "duration": "10 min",
+      "summary": "Cycle the 4 onboard WS2812B LEDs (GPIO 16) in MicroPython and print telemetry over Serial.",
+      "concepts": [
+        "neopixel module",
+        "GPIO 16",
+        "print() to Serial Monitor"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "esp32_python/step2_rgb_blink",
+      "expectedSerialPattern": "Maker-ESP32 System Check: Ready!",
+      "instructions": [
+        "Load the Step 2 MicroPython starter script.",
+        "Click Verify to check your Python syntax.",
+        "Upload / Run on your Maker-ESP32 and observe Red/Green/Blue LEDs and Serial output."
+      ],
+      "tasks": [
+        {
+          "id": "s2_compile",
+          "label": "Verify Python syntax cleanly",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s2_upload",
+          "label": "Run script on Maker-ESP32",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s2_serial",
+          "label": "Observe 'Maker-ESP32 System Check: Ready!' in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 2: Hello World: NeoPixel RGB LEDs\n\n# [STEP 2.1] Add imports, pins & configuration for Lesson 2\n\n# [STEP 2.2] Add hardware setup & helper functions\n\n# [STEP 2.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Hello World: NeoPixel RGB LEDs.",
+            "marker": "# [STEP 2.1] Add imports, pins & configuration for Lesson 2",
+            "code": "# Step 2 (ESP32 MicroPython): Hello World RGB LEDs & Serial Output\nimport time\nimport machine\nimport neopixel\n\nRGB_LED_PIN = 16\nNUM_LEDS = 4\nnp = neopixel.NeoPixel(machine.Pin(RGB_LED_PIN), NUM_LEDS)"
+          },
+          {
+            "id": "2.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 2.2] Add hardware setup & helper functions",
+            "code": "print(\"Maker-ESP32 System Check: Ready!\")\n\ndef set_all(r, g, b):\n    for i in range(NUM_LEDS):\n        np[i] = (r, g, b)\n    np.write()\n\nwhile True:\n    set_all(255, 0, 0)"
+          },
+          {
+            "id": "2.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 2.3] Add main control loop / telemetry output",
+            "code": "print(\"RGB LED Status: RED\")\n    time.sleep(1)\n\n    set_all(0, 255, 0)\n    print(\"RGB LED Status: GREEN\")\n    time.sleep(1)\n\n    set_all(0, 0, 255)\n    print(\"RGB LED Status: BLUE\")\n    time.sleep(1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step3",
+      "number": 3,
+      "title": "Solar Panel Servos (machine.PWM)",
+      "duration": "15 min",
+      "summary": "Command dual SG90 servos on GPIO 26 & 33 using 50Hz PWM duty_ns().",
+      "concepts": [
+        "machine.PWM",
+        "50Hz Frequency",
+        "duty_ns Pulse Width"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "esp32_python/step3_servo_sweep",
+      "expectedSerialPattern": "Sweeping servos...",
+      "instructions": [
+        "Load the Step 3 MicroPython servo sweep script.",
+        "Verify syntax and run on your Maker-ESP32.",
+        "Confirm both servos sweep from 0\u00b0 to 180\u00b0."
+      ],
+      "tasks": [
+        {
+          "id": "s3_compile",
+          "label": "Verify servo Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s3_upload",
+          "label": "Run and verify dual servo sweep",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 3: Solar Panel Servos (machine.PWM)\n\n# [STEP 3.1] Add imports, pins & configuration for Lesson 3\n\n# [STEP 3.2] Add hardware setup & helper functions\n\n# [STEP 3.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Solar Panel Servos (machine.PWM).",
+            "marker": "# [STEP 3.1] Add imports, pins & configuration for Lesson 3",
+            "code": "# Step 3 (ESP32 MicroPython): Dual Servo Sweep\nimport time\nfrom machine import Pin, PWM\n\nservo1 = PWM(Pin(26), freq=50)\nservo2 = PWM(Pin(33), freq=50)\n\ndef set_angle(pwm, angle):"
+          },
+          {
+            "id": "3.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 3.2] Add hardware setup & helper functions",
+            "code": "angle = max(0, min(180, angle))\n    # Map 0..180 deg to 500..2400 microseconds at 50Hz (20000 us period)\n    us = 500 + (angle / 180.0) * 1900\n    pwm.duty_ns(int(us * 1000))\n\nprint(\"Sweeping servos...\")\n\nwhile True:"
+          },
+          {
+            "id": "3.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 3.3] Add main control loop / telemetry output",
+            "code": "for pos in range(0, 181, 10):\n        set_angle(servo1, pos)\n        set_angle(servo2, pos)\n        time.sleep_ms(50)\n    for pos in range(180, -1, -10):\n        set_angle(servo1, pos)\n        set_angle(servo2, pos)\n        time.sleep_ms(50)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step4",
+      "number": 4,
+      "title": "DC Motors with H-Bridge PWM",
+      "duration": "15 min",
+      "summary": "Drive Motor 1 forward and reverse using 16-bit PWM duty_u16() on GPIO 27 & 13.",
+      "concepts": [
+        "H-Bridge Direction",
+        "5kHz PWM",
+        "duty_u16()"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "esp32_python/step4_dc_motors",
+      "expectedSerialPattern": "Testing Motor 1 Forward and Reverse...",
+      "instructions": [
+        "Load the Step 4 MicroPython motor script.",
+        "Verify and run on your Maker-ESP32 with motor power connected."
+      ],
+      "tasks": [
+        {
+          "id": "s4_compile",
+          "label": "Verify DC motor Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s4_upload",
+          "label": "Run and confirm Motor 1 Forward/Reverse",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 4: DC Motors with H-Bridge PWM\n\n# [STEP 4.1] Add imports, pins & configuration for Lesson 4\n\n# [STEP 4.2] Add hardware setup & helper functions\n\n# [STEP 4.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for DC Motors with H-Bridge PWM.",
+            "marker": "# [STEP 4.1] Add imports, pins & configuration for Lesson 4",
+            "code": "# Step 4 (ESP32 MicroPython): DC Motor H-Bridge PWM\nimport time\nfrom machine import Pin, PWM\n\nm1_a = PWM(Pin(27), freq=5000)\nm1_b = PWM(Pin(13), freq=5000)\n\ndef drive_motor(pwm_a, pwm_b, speed):\n    # speed in -255..255\n    speed = max(-255, min(255, int(speed)))\n    duty = int(abs(speed) / 255 * 65535)\n    if speed > 0:\n        pwm_a.duty_u16(duty)"
+          },
+          {
+            "id": "4.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 4.2] Add hardware setup & helper functions",
+            "code": "pwm_b.duty_u16(0)\n    elif speed < 0:\n        pwm_a.duty_u16(0)\n        pwm_b.duty_u16(duty)\n    else:\n        pwm_a.duty_u16(0)\n        pwm_b.duty_u16(0)\n\nprint(\"Testing Motor 1 Forward and Reverse...\")\n\nwhile True:\n    print(\"M1 Forward 75% Speed\")\n    drive_motor(m1_a, m1_b, 191)"
+          },
+          {
+            "id": "4.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 4.3] Add main control loop / telemetry output",
+            "code": "time.sleep(2)\n\n    print(\"M1 Stop\")\n    drive_motor(m1_a, m1_b, 0)\n    time.sleep(1)\n\n    print(\"M1 Reverse 75% Speed\")\n    drive_motor(m1_a, m1_b, -191)\n    time.sleep(2)\n\n    print(\"M1 Stop\")\n    drive_motor(m1_a, m1_b, 0)\n    time.sleep(1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step5",
+      "number": 5,
+      "title": "BNO055 9-DOF IMU over I2C",
+      "duration": "15 min",
+      "summary": "Read Euler angles (Heading, Roll, Pitch) directly from BNO055 registers over I2C (21/22).",
+      "concepts": [
+        "machine.I2C",
+        "Register 0x1A",
+        "struct.unpack"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "esp32_python/step5_bno055_imu",
+      "expectedSerialPattern": "BNO055 Sensor Initialized Successfully!",
+      "instructions": [
+        "Wire BNO055 to SDA 21 & SCL 22.",
+        "Load Step 5, Verify, and Run to read live Heading, Roll, and Pitch."
+      ],
+      "tasks": [
+        {
+          "id": "s5_compile",
+          "label": "Verify IMU Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s5_upload",
+          "label": "Run and observe live Euler angles",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 5: BNO055 9-DOF IMU over I2C\n\n# [STEP 5.1] Add imports, pins & configuration for Lesson 5\n\n# [STEP 5.2] Add hardware setup & helper functions\n\n# [STEP 5.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for BNO055 9-DOF IMU over I2C.",
+            "marker": "# [STEP 5.1] Add imports, pins & configuration for Lesson 5",
+            "code": "# Step 5 (ESP32 MicroPython): BNO055 9-DOF IMU Telemetry over I2C\nimport struct\nimport time\nfrom machine import Pin, I2C\n\nBNO055_ADDR = 0x28\nOPR_MODE_REG = 0x3D\nNDOF_MODE = 0x0C"
+          },
+          {
+            "id": "5.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 5.2] Add hardware setup & helper functions",
+            "code": "EULER_H_LSB = 0x1A\n\ni2c = I2C(0, sda=Pin(21), scl=Pin(22), freq=400000)\n\nif BNO055_ADDR not in i2c.scan():\n    raise RuntimeError(\"BNO055 not detected! Check SDA=21, SCL=22 wiring.\")\n\n# Switch to NDOF fusion mode"
+          },
+          {
+            "id": "5.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 5.3] Add main control loop / telemetry output",
+            "code": "i2c.writeto_mem(BNO055_ADDR, OPR_MODE_REG, bytes([NDOF_MODE]))\ntime.sleep_ms(30)\nprint(\"BNO055 Sensor Initialized Successfully!\")\n\nwhile True:\n    raw = i2c.readfrom_mem(BNO055_ADDR, EULER_H_LSB, 6)\n    h, r, p = struct.unpack(\"<hhh\", raw)\n    print(f\"Heading: {h / 16.0:.1f} deg | Roll: {r / 16.0:.1f} deg | Pitch: {p / 16.0:.1f} deg\")\n    time.sleep_ms(250)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step6",
+      "number": 6,
+      "title": "Wi-Fi Station Connection (network.WLAN)",
+      "duration": "10 min",
+      "summary": "Connect your Maker-ESP32 to classroom Wi-Fi in MicroPython and print its IP address.",
+      "concepts": [
+        "network.WLAN",
+        "STA_IF",
+        "DHCP IP Address"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "esp32_python/step6_wifi",
+      "expectedSerialPattern": "WiFi connected successfully!",
+      "instructions": [
+        "Enter your classroom Wi-Fi SSID and password in WIFI_SSID / WIFI_PASSWORD.",
+        "Save, Verify, and Run to confirm your IP address in Serial Monitor."
+      ],
+      "tasks": [
+        {
+          "id": "s6_upload",
+          "label": "Run Wi-Fi script and get IP address",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s6_serial",
+          "label": "Confirm 'WiFi connected successfully!' in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 6: Wi-Fi Station Connection (network.WLAN)\n\n# [STEP 6.1] Add imports, pins & configuration for Lesson 6\n\n# [STEP 6.2] Add hardware setup & helper functions\n\n# [STEP 6.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "6.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Wi-Fi Station Connection (network.WLAN).",
+            "marker": "# [STEP 6.1] Add imports, pins & configuration for Lesson 6",
+            "code": "# Step 6 (ESP32 MicroPython): Wi-Fi Station Connection\nimport time\nimport network\n\nWIFI_SSID = \"YOUR_WIFI_SSID\"\nWIFI_PASSWORD = \"YOUR_WIFI_PASSWORD\""
+          },
+          {
+            "id": "6.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 6.2] Add hardware setup & helper functions",
+            "code": "wlan = network.WLAN(network.STA_IF)\nwlan.active(True)\nwlan.config(dhcp_hostname=\"mysatellite\")\nwlan.connect(WIFI_SSID, WIFI_PASSWORD)\n\nprint(\"Connecting to\", WIFI_SSID)"
+          },
+          {
+            "id": "6.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 6.3] Add main control loop / telemetry output",
+            "code": "while not wlan.isconnected():\n    time.sleep(0.5)\n    print(\".\", end=\"\")\n\nip = wlan.ifconfig()[0]\nprint(\"\\nWiFi connected successfully!\")\nprint(\"IP Address:\", ip)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step7",
+      "number": 7,
+      "title": "Wireless Satellite API (uasyncio + WebSocket)",
+      "duration": "20 min",
+      "summary": "Launch the standard FSPA HTTP + WebSocket API in MicroPython so the IDE's Local Web Panel controls your ESP32!",
+      "concepts": [
+        "uasyncio TCP Server",
+        "WebSocket Frame Protocol",
+        "/api/status & /api/config"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "esp32_python/step7_satellite_api",
+      "expectedSerialPattern": "Satellite API & WebSocket server online!",
+      "instructions": [
+        "Load Step 7 and fill in WIFI_SSID and WIFI_PASSWORD.",
+        "Verify and Run on your Maker-ESP32.",
+        "Copy the printed IP address into the IDE's Web Control Panel!"
+      ],
+      "tasks": [
+        {
+          "id": "s7_compile",
+          "label": "Verify Satellite API Python script",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s7_upload",
+          "label": "Run Satellite API server on Maker-ESP32",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s7_serial",
+          "label": "Confirm 'Satellite API & WebSocket server online!'",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "# Lesson 7: Wireless Satellite API (uasyncio + WebSocket)\n\n# [STEP 7.1] Add imports, pins & configuration for Lesson 7\n\n# [STEP 7.2] Add hardware setup & helper functions\n\n# [STEP 7.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "7.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Wireless Satellite API (uasyncio + WebSocket).",
+            "marker": "# [STEP 7.1] Add imports, pins & configuration for Lesson 7",
+            "code": "# Step 7 (ESP32 MicroPython): Standard FSPA Wireless Satellite API + WebSocket Server\n# Compatible with FSPA Dev Studio's Local Web Control Panel without modifying the UI!\n\nimport uasyncio as asyncio\nimport ubinascii\nimport uhashlib\nimport ujson\nimport network\nimport struct\nimport neopixel\nfrom machine import Pin, PWM, I2C\n\nWIFI_SSID = \"YOUR_WIFI_SSID\"\nWIFI_PASSWORD = \"YOUR_WIFI_PASSWORD\"\n\n# Hardware Setup (NULLLAB Maker-ESP32)\nnp = neopixel.NeoPixel(Pin(16), 4)\nservo1 = PWM(Pin(26), freq=50)\nservo2 = PWM(Pin(33), freq=50)\nmotors = [\n    (PWM(Pin(27), freq=5000), PWM(Pin(13), freq=5000)),\n    (PWM(Pin(4), freq=5000),  PWM(Pin(2), freq=5000)),\n    (PWM(Pin(17), freq=5000), PWM(Pin(12), freq=5000)),\n]\n\nstate = {\n    \"servo1\": 90,\n    \"servo2\": 90,\n    \"motors\": [0, 0, 0],\n    \"imu\": {\"connected\": False, \"heading\": 0.0, \"roll\": 0.0, \"pitch\": 0.0},\n    \"config\": {\"imuIntervalMs\": 250, \"servoMoveIntervalMs\": 25, \"ledColor\": [0, 173, 181]},\n}\nws_clients = []\n\ndef set_leds(r, g, b):\n    for i in range(4):\n        np[i] = (r, g, b)\n    np.write()\n\ndef set_servo(pwm, angle):\n    angle = max(0, min(180, int(angle)))\n    us = 500 + (angle / 180.0) * 1900\n    pwm.duty_ns(int(us * 1000))\n    return angle\n\ndef drive_motor(idx, speed):\n    speed = max(-255, min(255, int(speed)))\n    state[\"motors\"][idx] = speed\n    pa, pb = motors[idx]\n    duty = int(abs(speed) / 255 * 65535)\n    if speed > 0:\n        pa.duty_u16(duty); pb.duty_u16(0)\n    elif speed < 0:\n        pa.duty_u16(0); pb.duty_u16(duty)\n    else:\n        pa.duty_u16(0); pb.duty_u16(0)\n\ndef estop():\n    for i in range(3):\n        drive_motor(i, 0)\n    set_leds(255, 40, 40)\n\ni2c = I2C(0, sda=Pin(21), scl=Pin(22), freq=400000)\nif 0x28 in i2c.scan():\n    i2c.writeto_mem(0x28, 0x3D, b\"\\x0C\")"
+          },
+          {
+            "id": "7.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "# [STEP 7.2] Add hardware setup & helper functions",
+            "code": "state[\"imu\"][\"connected\"] = True\n\ndef handle_ws_cmd(msg):\n    if msg == \"ESTOP:ALL\":\n        estop()\n        return\n    parts = msg.split(\":\")\n    if parts[0] == \"SERVO\" and len(parts) == 4:\n        sid, val, sync = int(parts[1]), int(parts[2]), int(parts[3])\n        if sync == 1:\n            state[\"servo1\"] = set_servo(servo1, val)\n            state[\"servo2\"] = set_servo(servo2, val)\n        elif sid == 1:\n            state[\"servo1\"] = set_servo(servo1, val)\n        elif sid == 2:\n            state[\"servo2\"] = set_servo(servo2, val)\n    elif parts[0] in (\"M1\", \"M2\", \"M3\") and len(parts) == 3:\n        idx = int(parts[0][1]) - 1\n        d, spd = parts[1], int(parts[2])\n        eff = spd if d == \"FWD\" else (-spd if d == \"REV\" else 0)\n        drive_motor(idx, eff)\n    elif parts[0] == \"LED\" and len(parts) == 4:\n        rgb = [int(parts[1]), int(parts[2]), int(parts[3])]\n        state[\"config\"][\"ledColor\"] = rgb\n        set_leds(*rgb)\n\nasync def ws_send(writer, text):\n    data = text.encode()\n    header = bytearray([0x81])\n    if len(data) < 126:\n        header.append(len(data))\n    else:\n        header.append(126)\n        header.extend(struct.pack(\">H\", len(data)))\n    writer.write(header + data)\n    await writer.drain()\n\nasync def broadcast(text):\n    for w in list(ws_clients):\n        try:\n            await ws_send(w, text)\n        except Exception:\n            if w in ws_clients:\n                ws_clients.remove(w)\n\nasync def handle_client(reader, writer):\n    try:\n        req = await reader.read(2048)\n        if not req:\n            return\n        head, _, body = req.partition(b\"\\r\\n\\r\\n\")\n        lines = head.decode(errors=\"ignore\").split(\"\\r\\n\")\n        method, path, _ = lines[0].split(\" \", 2)\n        headers = {k.lower(): v.strip() for k, _, v in (l.partition(\":\") for l in lines[1:]) if _}\n\n        if path == \"/ws\" and \"sec-websocket-key\" in headers:\n            key = headers[\"sec-websocket-key\"] + \"258EAFA5-E914-47DA-95CA-C5AB0DC85B11\"\n            accept = ubinascii.b2a_base64(uhashlib.sha1(key.encode()).digest()).decode().strip()\n            writer.write(\n                f\"HTTP/1.1 101 Switching Protocols\\r\\nUpgrade: websocket\\r\\nConnection: Upgrade\\r\\nSec-WebSocket-Accept: {accept}\\r\\n\\r\\n\".encode()\n            )\n            await writer.drain()\n            ws_clients.append(writer)\n            await ws_send(writer, f\"SERVO:{state['servo1']}:{state['servo2']}\")\n            while True:\n                hdr = await reader.readexactly(2)"
+          },
+          {
+            "id": "7.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "# [STEP 7.3] Add main control loop / telemetry output",
+            "code": "length = hdr[1] & 0x7F\n                if length == 126:\n                    length = struct.unpack(\">H\", await reader.readexactly(2))[0]\n                mask = await reader.readexactly(4) if (hdr[1] & 0x80) else b\"\"\n                payload = bytearray(await reader.readexactly(length))\n                if mask:\n                    for i in range(length):\n                        payload[i] ^= mask[i % 4]\n                if (hdr[0] & 0x0F) == 8:\n                    break\n                handle_ws_cmd(payload.decode(errors=\"ignore\"))\n            return\n\n        if method == \"OPTIONS\":\n            resp_body, code = \"\", \"204 No Content\"\n        elif path == \"/api/status\":\n            resp_body, code = ujson.dumps({\n                \"device\": \"Maker-ESP32 (MicroPython)\",\n                \"servos\": {\"servo1\": state[\"servo1\"], \"servo2\": state[\"servo2\"]},\n                \"motors\": {\"M1\": state[\"motors\"][0], \"M2\": state[\"motors\"][1], \"M3\": state[\"motors\"][2]},\n                \"imu\": state[\"imu\"],\n                \"config\": state[\"config\"],\n            }), \"200 OK\"\n        elif path == \"/api/estop\" and method == \"POST\":\n            estop()\n            resp_body, code = '{\"estop\":true}', \"200 OK\"\n        elif path == \"/api/config\" and method == \"POST\":\n            cfg = ujson.loads(body.decode())\n            state[\"config\"].update(cfg)\n            if \"ledColor\" in cfg:\n                set_leds(*cfg[\"ledColor\"][:3])\n            resp_body, code = ujson.dumps(state), \"200 OK\"\n        else:\n            resp_body, code = '{\"status\":\"online\",\"mode\":\"MicroPython Satellite API\"}', \"200 OK\"\n\n        cors = \"Access-Control-Allow-Origin: *\\r\\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\\r\\nAccess-Control-Allow-Headers: Content-Type\\r\\n\"\n        writer.write(f\"HTTP/1.1 {code}\\r\\nContent-Type: application/json\\r\\n{cors}Content-Length: {len(resp_body)}\\r\\n\\r\\n{resp_body}\".encode())\n        await writer.drain()\n    except Exception:\n        pass\n    finally:\n        if writer in ws_clients:\n            ws_clients.remove(writer)\n        writer.close()\n\nasync def imu_loop():\n    while True:\n        if state[\"imu\"][\"connected\"]:\n            h, r, p = struct.unpack(\"<hhh\", i2c.readfrom_mem(0x28, 0x1A, 6))\n            state[\"imu\"][\"heading\"], state[\"imu\"][\"roll\"], state[\"imu\"][\"pitch\"] = h / 16.0, r / 16.0, p / 16.0\n            await broadcast(f\"IMU:{h/16.0:.1f}:{r/16.0:.1f}:{p/16.0:.1f}\")\n        await asyncio.sleep_ms(state[\"config\"][\"imuIntervalMs\"])\n\nasync def main():\n    wlan = network.WLAN(network.STA_IF)\n    wlan.active(True)\n    wlan.connect(WIFI_SSID, WIFI_PASSWORD)\n    while not wlan.isconnected():\n        await asyncio.sleep(0.5)\n    print(\"IP Address:\", wlan.ifconfig()[0])\n    print(\"Satellite API & WebSocket server online!\")\n    set_leds(*state[\"config\"][\"ledColor\"])\n    await asyncio.start_server(handle_client, \"0.0.0.0\", 80)\n    await imu_loop()\n\nasyncio.run(main())"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step8",
+      "number": 8,
+      "title": "Local Web Control Panel & Hot Config",
+      "duration": "20 min",
+      "summary": "Control your MicroPython CubeSat live from the IDE Web Panel and customize web/index.html without reflashing!",
+      "concepts": [
+        "Hardware-Agnostic Web API",
+        "Zero-Reflash UI",
+        "Live IMU & Actuators"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "web_panel",
+      "instructions": [
+        "Open the Web Control Panel and connect to your ESP32's IP address.",
+        "Test servos, motors, E-Stop, live BNO055 telemetry, and Hot Config LED color!",
+        "Edit web/index.html or web/style.css and save for instant reload."
+      ],
+      "tasks": [
+        {
+          "id": "s8_connect",
+          "label": "Connect Local Web Panel to ESP32 IP",
+          "autoCheck": "panel_connected"
+        },
+        {
+          "id": "s8_servos",
+          "label": "Test dual servos + Link Servos Together",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_motors",
+          "label": "Test motors & Emergency Stop All",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_hotcfg",
+          "label": "Change RGB LEDs / IMU interval via Hot Config API",
+          "autoCheck": "manual"
+        }
+      ]
+    }
+  ]
+}

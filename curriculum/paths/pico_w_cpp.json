@@ -1,0 +1,428 @@
+{
+  "title": "Raspberry Pi Pico W \u2022 C++ (Arduino-Pico) Path",
+  "subtitle": "Program the RP2040 Pico W in C++ and serve the standard FSPA Satellite Wireless API",
+  "lessons": [
+    {
+      "id": "step1",
+      "number": 1,
+      "title": "RP2040 Core & USB Port Setup",
+      "duration": "10 min",
+      "summary": "Install the Arduino-Pico (`rp2040:rp2040`) core and connect your Pico W.",
+      "concepts": [
+        "Arduino-Pico Core",
+        "FQBN rpipicow",
+        "USB CDC Port"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": null,
+      "instructions": [
+        "Click 'Install Board Core' to install rp2040:rp2040.",
+        "Connect your Pico W over USB and select its port in the top toolbar."
+      ],
+      "tasks": [
+        {
+          "id": "s1_core",
+          "label": "RP2040 Board Core installed",
+          "autoCheck": "core_installed"
+        },
+        {
+          "id": "s1_driver",
+          "label": "USB CDC driver ready",
+          "autoCheck": "driver_ready"
+        },
+        {
+          "id": "s1_port",
+          "label": "Pico W port selected",
+          "autoCheck": "port_selected"
+        }
+      ]
+    },
+    {
+      "id": "step2",
+      "number": 2,
+      "title": "Hello World: Onboard LED & Serial",
+      "duration": "10 min",
+      "summary": "Blink LED_BUILTIN on Pico W and print readiness telemetry.",
+      "concepts": [
+        "LED_BUILTIN",
+        "Serial 115200",
+        "Verify & Upload"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_cpp/step2_rgb_blink",
+      "expectedSerialPattern": "Pico W System Check: Ready!",
+      "instructions": [
+        "Load Step 2, Verify, and Upload to your Pico W."
+      ],
+      "tasks": [
+        {
+          "id": "s2_compile",
+          "label": "Compile Step 2 sketch",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s2_upload",
+          "label": "Upload to Pico W",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s2_serial",
+          "label": "See 'Pico W System Check: Ready!'",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 2: Hello World: Onboard LED & Serial\n\n// [STEP 2.1] Add imports, pins & configuration for Lesson 2\n\n// [STEP 2.2] Add hardware setup & helper functions\n\n// [STEP 2.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Hello World: Onboard LED & Serial.",
+            "marker": "// [STEP 2.1] Add imports, pins & configuration for Lesson 2",
+            "code": "// Step 2 (Pico W C++): Onboard LED Blink & Serial Output\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_BUILTIN, OUTPUT);\n  delay(1000);"
+          },
+          {
+            "id": "2.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 2.2] Add hardware setup & helper functions",
+            "code": "Serial.println(\"Pico W System Check: Ready!\");\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  Serial.println(\"Pico W LED Status: ON\");"
+          },
+          {
+            "id": "2.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 2.3] Add main control loop / telemetry output",
+            "code": "delay(1000);\n\n  digitalWrite(LED_BUILTIN, LOW);\n  Serial.println(\"Pico W LED Status: OFF\");\n  delay(1000);\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step3",
+      "number": 3,
+      "title": "Solar Panel Servos (GP14 & GP15)",
+      "duration": "15 min",
+      "summary": "Sweep dual servos with Arduino Servo.h on GP14 & GP15.",
+      "concepts": [
+        "Servo.h",
+        "500-2400 us Pulse"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_cpp/step3_servo_sweep",
+      "expectedSerialPattern": "Sweeping servos...",
+      "instructions": [
+        "Load Step 3, Verify, and Upload to test dual servo sweep."
+      ],
+      "tasks": [
+        {
+          "id": "s3_compile",
+          "label": "Compile Step 3 sketch",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s3_upload",
+          "label": "Upload and verify servo sweep",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 3: Solar Panel Servos (GP14 & GP15)\n\n// [STEP 3.1] Add imports, pins & configuration for Lesson 3\n\n// [STEP 3.2] Add hardware setup & helper functions\n\n// [STEP 3.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Solar Panel Servos (GP14 & GP15).",
+            "marker": "// [STEP 3.1] Add imports, pins & configuration for Lesson 3",
+            "code": "// Step 3 (Pico W C++): Dual Servo Sweep (GP14 & GP15)\n#include <Servo.h>\n\nconst int SERVO_PIN1 = 14;\nconst int SERVO_PIN2 = 15;\nServo servo1;\nServo servo2;\n\nvoid setup() {"
+          },
+          {
+            "id": "3.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 3.2] Add hardware setup & helper functions",
+            "code": "Serial.begin(115200);\n  servo1.attach(SERVO_PIN1, 500, 2400);\n  servo2.attach(SERVO_PIN2, 500, 2400);\n  Serial.println(\"Sweeping servos...\");\n}\n\nvoid loop() {\n  for (int pos = 0; pos <= 180; pos += 10) {\n    servo1.write(pos);"
+          },
+          {
+            "id": "3.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 3.3] Add main control loop / telemetry output",
+            "code": "servo2.write(pos);\n    delay(50);\n  }\n  for (int pos = 180; pos >= 0; pos -= 10) {\n    servo1.write(pos);\n    servo2.write(pos);\n    delay(50);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step4",
+      "number": 4,
+      "title": "DC Motors with analogWrite PWM",
+      "duration": "15 min",
+      "summary": "Drive H-Bridge Motor 1 on GP18 & GP19.",
+      "concepts": [
+        "analogWrite()",
+        "H-Bridge Control"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_cpp/step4_dc_motors",
+      "expectedSerialPattern": "Testing Motor 1 Forward and Reverse...",
+      "instructions": [
+        "Load Step 4, Verify, and Upload to test Motor 1."
+      ],
+      "tasks": [
+        {
+          "id": "s4_compile",
+          "label": "Compile Step 4 sketch",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s4_upload",
+          "label": "Upload and verify motor drive",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 4: DC Motors with analogWrite PWM\n\n// [STEP 4.1] Add imports, pins & configuration for Lesson 4\n\n// [STEP 4.2] Add hardware setup & helper functions\n\n// [STEP 4.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for DC Motors with analogWrite PWM.",
+            "marker": "// [STEP 4.1] Add imports, pins & configuration for Lesson 4",
+            "code": "// Step 4 (Pico W C++): DC Motor H-Bridge PWM (GP18 & GP19)\nconst int M1_A = 18;\nconst int M1_B = 19;\n\nvoid driveMotor(int pinA, int pinB, int speed) {\n  if (speed > 0) {\n    analogWrite(pinA, speed);\n    analogWrite(pinB, 0);\n  } else if (speed < 0) {\n    analogWrite(pinA, 0);\n    analogWrite(pinB, -speed);\n  } else {"
+          },
+          {
+            "id": "4.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 4.2] Add hardware setup & helper functions",
+            "code": "analogWrite(pinA, 0);\n    analogWrite(pinB, 0);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(M1_A, OUTPUT);\n  pinMode(M1_B, OUTPUT);\n  Serial.println(\"Testing Motor 1 Forward and Reverse...\");\n}"
+          },
+          {
+            "id": "4.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 4.3] Add main control loop / telemetry output",
+            "code": "void loop() {\n  Serial.println(\"M1 Forward 75% Speed\");\n  driveMotor(M1_A, M1_B, 191);\n  delay(2000);\n  driveMotor(M1_A, M1_B, 0);\n  delay(1000);\n  Serial.println(\"M1 Reverse 75% Speed\");\n  driveMotor(M1_A, M1_B, -191);\n  delay(2000);\n  driveMotor(M1_A, M1_B, 0);\n  delay(1000);\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step5",
+      "number": 5,
+      "title": "BNO055 IMU over Wire I2C",
+      "duration": "15 min",
+      "summary": "Read BNO055 Euler angles on GP4 (SDA) & GP5 (SCL).",
+      "concepts": [
+        "Wire.setSDA / setSCL",
+        "Adafruit BNO055"
+      ],
+      "requiredLibraries": [
+        "adafruit_unified_sensor",
+        "adafruit_bno055"
+      ],
+      "templateFolder": "pico_w_cpp/step5_bno055_imu",
+      "expectedSerialPattern": "BNO055 Sensor Initialized Successfully!",
+      "instructions": [
+        "Install BNO055 libraries, load Step 5, Verify, and Upload."
+      ],
+      "tasks": [
+        {
+          "id": "s5_lib",
+          "label": "Install Adafruit BNO055 & Unified Sensor",
+          "autoCheck": "libs_installed"
+        },
+        {
+          "id": "s5_upload",
+          "label": "Compile and upload IMU sketch",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s5_serial",
+          "label": "Verify BNO055 Euler output",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 5: BNO055 IMU over Wire I2C\n\n// [STEP 5.1] Add imports, pins & configuration for Lesson 5\n\n// [STEP 5.2] Add hardware setup & helper functions\n\n// [STEP 5.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for BNO055 IMU over Wire I2C.",
+            "marker": "// [STEP 5.1] Add imports, pins & configuration for Lesson 5",
+            "code": "// Step 5 (Pico W C++): BNO055 9-DOF IMU Telemetry (I2C0 GP4/GP5)\n#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_BNO055.h>\n\nAdafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire);\n\nvoid setup() {\n  Serial.begin(115200);"
+          },
+          {
+            "id": "5.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 5.2] Add hardware setup & helper functions",
+            "code": "Wire.setSDA(4);\n  Wire.setSCL(5);\n  Wire.begin();\n\n  if (!bno.begin()) {\n    Serial.println(\"BNO055 not detected! Check GP4/GP5 wiring.\");\n    while (1);\n  }\n  bno.setExtCrystalUse(true);\n  Serial.println(\"BNO055 Sensor Initialized Successfully!\");"
+          },
+          {
+            "id": "5.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 5.3] Add main control loop / telemetry output",
+            "code": "}\n\nvoid loop() {\n  sensors_event_t event;\n  bno.getEvent(&event, Adafruit_BNO055::VECTOR_EULER);\n  Serial.print(\"Heading: \"); Serial.print(event.orientation.x, 1);\n  Serial.print(\" | Roll: \"); Serial.print(event.orientation.y, 1);\n  Serial.print(\" | Pitch: \"); Serial.println(event.orientation.z, 1);\n  delay(250);\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step6",
+      "number": 6,
+      "title": "Wi-Fi & mDNS (mysatellite.local)",
+      "duration": "10 min",
+      "summary": "Connect Pico W to Wi-Fi and start LEAmDNS.",
+      "concepts": [
+        "WiFi.h",
+        "LEAmDNS"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "pico_w_cpp/step6_wifi",
+      "expectedSerialPattern": "WiFi connected successfully!",
+      "instructions": [
+        "Set Wi-Fi credentials, Verify, and Upload Step 6."
+      ],
+      "tasks": [
+        {
+          "id": "s6_upload",
+          "label": "Upload Wi-Fi sketch",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s6_serial",
+          "label": "Confirm Wi-Fi & IP in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 6: Wi-Fi & mDNS (mysatellite.local)\n\n// [STEP 6.1] Add imports, pins & configuration for Lesson 6\n\n// [STEP 6.2] Add hardware setup & helper functions\n\n// [STEP 6.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "6.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Wi-Fi & mDNS (mysatellite.local).",
+            "marker": "// [STEP 6.1] Add imports, pins & configuration for Lesson 6",
+            "code": "// Step 6 (Pico W C++): Wi-Fi Connection & mDNS\n#include <WiFi.h>\n#include <LEAmDNS.h>\n\nconst char* ssid = \"YOUR_WIFI_SSID\";\nconst char* password = \"YOUR_WIFI_PASSWORD\";\n\nvoid setup() {"
+          },
+          {
+            "id": "6.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 6.2] Add hardware setup & helper functions",
+            "code": "Serial.begin(115200);\n  WiFi.begin(ssid, password);\n  while (WiFi.status() != WL_CONNECTED) {\n    delay(500);\n    Serial.print(\".\");\n  }\n  Serial.println(\"\\nWiFi connected successfully!\");\n  Serial.print(\"IP Address: \");"
+          },
+          {
+            "id": "6.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 6.3] Add main control loop / telemetry output",
+            "code": "Serial.println(WiFi.localIP());\n  if (MDNS.begin(\"mysatellite\")) {\n    Serial.println(\"mDNS responder started: http://mysatellite.local\");\n  }\n}\n\nvoid loop() {\n  MDNS.update();\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step7",
+      "number": 7,
+      "title": "Pico W Satellite REST API Firmware",
+      "duration": "20 min",
+      "summary": "Flash the standard FSPA Satellite REST API firmware onto Pico W.",
+      "concepts": [
+        "WebServer.h",
+        "ArduinoJson",
+        "CORS REST API"
+      ],
+      "requiredLibraries": [
+        "adafruit_unified_sensor",
+        "adafruit_bno055",
+        "arduinojson"
+      ],
+      "templateFolder": "pico_w_cpp/step7_satellite_api",
+      "expectedSerialPattern": "Satellite API & WebSocket server online!",
+      "instructions": [
+        "Install ArduinoJson, set Wi-Fi credentials, Verify, and Upload."
+      ],
+      "tasks": [
+        {
+          "id": "s7_lib",
+          "label": "Install required libraries",
+          "autoCheck": "libs_installed"
+        },
+        {
+          "id": "s7_upload",
+          "label": "Compile and upload Satellite API",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s7_serial",
+          "label": "Confirm API online in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 7: Pico W Satellite REST API Firmware\n\n// [STEP 7.1] Add imports, pins & configuration for Lesson 7\n\n// [STEP 7.2] Add hardware setup & helper functions\n\n// [STEP 7.3] Add main control loop / telemetry output\n",
+        "sections": [
+          {
+            "id": "7.1",
+            "title": "Imports & Hardware Configuration",
+            "explanation": "Sets up required modules, libraries, and pin definitions for Pico W Satellite REST API Firmware.",
+            "marker": "// [STEP 7.1] Add imports, pins & configuration for Lesson 7",
+            "code": "// Step 7 (Pico W C++): Standard FSPA Satellite REST API + mDNS Firmware\n#include <WiFi.h>\n#include <WebServer.h>\n#include <LEAmDNS.h>\n#include <Servo.h>\n#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_BNO055.h>\n#include <ArduinoJson.h>\n\nconst char* ssid = \"YOUR_WIFI_SSID\";\nconst char* password = \"YOUR_WIFI_PASSWORD\";\n\nServo myServo1, myServo2;\nAdafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire);\nWebServer server(80);\n\nconst int M1_A = 18, M1_B = 19;\nconst int M2_A = 20, M2_B = 21;\nconst int M3_A = 6,  M3_B = 7;\n\nint angle1 = 90, angle2 = 90;\nint motorSpeeds[3] = {0, 0, 0};\nbool imuOnline = false;\nunsigned long imuIntervalMs = 250;\n\nvoid driveMotor(int idx, int speed) {\n  speed = constrain(speed, -255, 255);\n  motorSpeeds[idx] = speed;\n  int pinA = (idx == 0) ? M1_A : (idx == 1 ? M2_A : M3_A);\n  int pinB = (idx == 0) ? M1_B : (idx == 1 ? M2_B : M3_B);\n  if (speed > 0) { analogWrite(pinA, speed); analogWrite(pinB, 0); }\n  else if (speed < 0) { analogWrite(pinA, 0); analogWrite(pinB, -speed); }\n  else { analogWrite(pinA, 0); analogWrite(pinB, 0); }\n}\n\nvoid sendCors() {\n  server.sendHeader(\"Access-Control-Allow-Origin\", \"*\");\n  server.sendHeader(\"Access-Control-Allow-Methods\", \"GET, POST, OPTIONS\");\n  server.sendHeader(\"Access-Control-Allow-Headers\", \"Content-Type\");\n}\n\nString buildStatus() {"
+          },
+          {
+            "id": "7.2",
+            "title": "Hardware Initialization & Helpers",
+            "explanation": "Configures the board peripherals, PWM/I2C buses, or network interface.",
+            "marker": "// [STEP 7.2] Add hardware setup & helper functions",
+            "code": "JsonDocument doc;\n  doc[\"device\"] = \"Raspberry Pi Pico W (C++)\";\n  doc[\"ip\"] = WiFi.localIP().toString();\n  JsonObject imu = doc[\"imu\"].to<JsonObject>();\n  imu[\"connected\"] = imuOnline;\n  if (imuOnline) {\n    sensors_event_t ev;\n    bno.getEvent(&ev, Adafruit_BNO055::VECTOR_EULER);\n    imu[\"heading\"] = ev.orientation.x;\n    imu[\"roll\"] = ev.orientation.y;\n    imu[\"pitch\"] = ev.orientation.z;\n  }\n  doc[\"servos\"][\"servo1\"] = angle1;\n  doc[\"servos\"][\"servo2\"] = angle2;\n  doc[\"motors\"][\"M1\"] = motorSpeeds[0];\n  doc[\"motors\"][\"M2\"] = motorSpeeds[1];\n  doc[\"motors\"][\"M3\"] = motorSpeeds[2];\n  doc[\"config\"][\"imuIntervalMs\"] = imuIntervalMs;\n  String out;\n  serializeJson(doc, out);\n  return out;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_BUILTIN, OUTPUT);\n  myServo1.attach(14, 500, 2400);\n  myServo2.attach(15, 500, 2400);\n  myServo1.write(angle1);\n  myServo2.write(angle2);\n\n  Wire.setSDA(4); Wire.setSCL(5); Wire.begin();\n  imuOnline = bno.begin();\n  if (imuOnline) bno.setExtCrystalUse(true);\n\n  WiFi.begin(ssid, password);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  Serial.print(\"IP Address: \"); Serial.println(WiFi.localIP());\n  MDNS.begin(\"mysatellite\");\n\n  server.on(\"/api/status\", HTTP_GET, []() { sendCors(); server.send(200, \"application/json\", buildStatus()); });\n  server.on(\"/api/estop\", HTTP_POST, []() {\n    sendCors();"
+          },
+          {
+            "id": "7.3",
+            "title": "Control Loop & Telemetry",
+            "explanation": "Runs the active mission loop, printing telemetry or serving the CubeSat Wireless API.",
+            "marker": "// [STEP 7.3] Add main control loop / telemetry output",
+            "code": "for (int i = 0; i < 3; i++) driveMotor(i, 0);\n    server.send(200, \"application/json\", \"{\\\"estop\\\":true}\");\n  });\n  server.on(\"/api/servo\", HTTP_POST, []() {\n    sendCors();\n    JsonDocument doc;\n    if (deserializeJson(doc, server.arg(\"plain\")) == DeserializationError::Ok) {\n      int id = doc[\"id\"] | 1;\n      int a = constrain(doc[\"angle\"] | 90, 0, 180);\n      if (doc[\"sync\"] | false) { angle1 = angle2 = a; }\n      else if (id == 1) angle1 = a;\n      else angle2 = a;\n      myServo1.write(angle1); myServo2.write(angle2);\n    }\n    server.send(200, \"application/json\", buildStatus());\n  });\n  server.on(\"/api/motor\", HTTP_POST, []() {\n    sendCors();\n    JsonDocument doc;\n    if (deserializeJson(doc, server.arg(\"plain\")) == DeserializationError::Ok) {\n      String m = doc[\"motor\"] | \"M1\";\n      String d = doc[\"direction\"] | \"STOP\";\n      int s = constrain(doc[\"speed\"] | 0, 0, 255);\n      int idx = (m == \"M1\") ? 0 : (m == \"M2\" ? 1 : 2);\n      driveMotor(idx, d == \"FWD\" ? s : (d == \"REV\" ? -s : 0));\n    }\n    server.send(200, \"application/json\", buildStatus());\n  });\n  server.on(\"/api/config\", HTTP_POST, []() {\n    sendCors();\n    JsonDocument doc;\n    if (deserializeJson(doc, server.arg(\"plain\")) == DeserializationError::Ok) {\n      if (!doc[\"imuIntervalMs\"].isNull()) imuIntervalMs = constrain(doc[\"imuIntervalMs\"].as<int>(), 50, 2000);\n    }\n    server.send(200, \"application/json\", buildStatus());\n  });\n  server.begin();\n  Serial.println(\"Satellite API & WebSocket server online!\");\n}\n\nvoid loop() {\n  MDNS.update();\n  server.handleClient();\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step8",
+      "number": 8,
+      "title": "Local Web Control Panel",
+      "duration": "20 min",
+      "summary": "Connect the Local Web Panel to your Pico W C++ firmware and customize the UI.",
+      "concepts": [
+        "Unified Satellite API",
+        "Zero-Reflash UI"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "web_panel",
+      "instructions": [
+        "Open the Web Control Panel and connect to mysatellite.local or your Pico W IP."
+      ],
+      "tasks": [
+        {
+          "id": "s8_connect",
+          "label": "Connect Local Web Panel to Pico W",
+          "autoCheck": "panel_connected"
+        },
+        {
+          "id": "s8_servos",
+          "label": "Test dual servos",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_motors",
+          "label": "Test motors & E-Stop",
+          "autoCheck": "manual"
+        }
+      ]
+    }
+  ]
+}

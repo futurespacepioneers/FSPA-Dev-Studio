@@ -1,0 +1,519 @@
+{
+  "title": "FSPA CubeSat Flight Software Training \u2014 Part 1",
+  "subtitle": "From First Blink to Wireless Telemetry & Local Web Control Panel",
+  "lessons": [
+    {
+      "id": "step1",
+      "number": 1,
+      "title": "Board, Driver & Port Setup",
+      "duration": "10 min",
+      "summary": "Prepare your computer to talk to the NULLLAB Maker-ESP32 over USB without hunting through complex Arduino menus.",
+      "concepts": [
+        "CP210x USB-to-UART Driver",
+        "ESP32 Board Core",
+        "Serial Port Selection"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": null,
+      "instructions": [
+        "Open the Board & Drivers tab (or click 'Check Environment' below) to verify the Silicon Labs CP210x USB driver and ESP32 board core.",
+        "If the ESP32 core isn't installed yet, click 'Install ESP32 Board Core' to configure the Maker-ESP32 automatically.",
+        "Plug your Maker-ESP32 into your computer using a data-capable USB cable.",
+        "Select your board's serial port in the top toolbar (e.g. SLAB_USBtoUART on macOS or COMx on Windows)."
+      ],
+      "tasks": [
+        {
+          "id": "s1_core",
+          "label": "ESP32 Board Core (esp32:esp32) installed",
+          "autoCheck": "core_installed"
+        },
+        {
+          "id": "s1_driver",
+          "label": "CP210x USB-to-Serial driver verified",
+          "autoCheck": "driver_ready"
+        },
+        {
+          "id": "s1_port",
+          "label": "Maker-ESP32 serial port selected in toolbar",
+          "autoCheck": "port_selected"
+        }
+      ]
+    },
+    {
+      "id": "step2",
+      "number": 2,
+      "title": "Hello World: RGB LEDs & Serial Monitor",
+      "duration": "10 min",
+      "summary": "Install your first pre-vetted library (Adafruit NeoPixel) and blink the 4 onboard WS2812B LEDs while printing telemetry to the Serial Monitor at 115200 baud.",
+      "concepts": [
+        "Pre-Vetted Libraries",
+        "GPIO 16 (WS2812B)",
+        "Serial Monitor (115200 baud)",
+        "Verify & Upload"
+      ],
+      "requiredLibraries": [
+        "adafruit_neopixel"
+      ],
+      "templateFolder": "step2_rgb_blink",
+      "expectedSerialPattern": "Maker-ESP32 System Check: Ready!",
+      "instructions": [
+        "Click 'Install Required Libraries' (or open Pre-Vetted Libraries) to install Adafruit NeoPixel.",
+        "Click 'Load Starter Sketch' to open Step 2 in the editor.",
+        "Click Verify (checkmark) to compile the sketch, then Upload (arrow) to flash your Maker-ESP32.",
+        "Open the Serial Monitor at 115200 baud and watch for 'Maker-ESP32 System Check: Ready!' while the onboard LEDs cycle Red, Green, and Blue."
+      ],
+      "tasks": [
+        {
+          "id": "s2_lib",
+          "label": "Install Adafruit NeoPixel library",
+          "autoCheck": "libs_installed"
+        },
+        {
+          "id": "s2_compile",
+          "label": "Compile Step 2 sketch without errors",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s2_upload",
+          "label": "Upload firmware to Maker-ESP32",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s2_serial",
+          "label": "Observe 'Maker-ESP32 System Check: Ready!' in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 2: Hello World - Onboard WS2812B RGB LEDs & Serial Output\n\n// [STEP 2.1] Include NeoPixel library & define LED pins\n\nvoid setup() {\n  // [STEP 2.2] Start Serial (115200) & initialize RGB LED strip\n}\n\nvoid loop() {\n  // [STEP 2.3] Cycle Red, Green, and Blue across all 4 LEDs\n}\n",
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "Include NeoPixel Library & Pin Constants",
+            "explanation": "Loads Adafruit_NeoPixel and sets GPIO 16 for the 4 onboard WS2812B RGB LEDs.",
+            "marker": "// [STEP 2.1] Include NeoPixel library & define LED pins",
+            "code": "#include <Adafruit_NeoPixel.h>\n\nconst int RGB_LED_PIN = 16; // Onboard WS2812B RGB LED pin\nconst int NUM_LEDS = 4;     // Number of onboard RGB LEDs\n\nAdafruit_NeoPixel strip(NUM_LEDS, RGB_LED_PIN, NEO_GRB + NEO_KHZ800);"
+          },
+          {
+            "id": "2.2",
+            "title": "Initialize Serial Monitor & LED Strip",
+            "explanation": "Starts USB Serial telemetry at 115200 baud, initializes the LED strip, and prints our ready message.",
+            "marker": "  // [STEP 2.2] Start Serial (115200) & initialize RGB LED strip",
+            "code": "  Serial.begin(115200); // Start serial data stream at 115200 baud\n  strip.begin();\n  strip.show(); // Initialize all pixels to 'off'\n  Serial.println(\"Maker-ESP32 System Check: Ready!\");"
+          },
+          {
+            "id": "2.3",
+            "title": "Cycle Red, Green & Blue Status Colors",
+            "explanation": "Lights all 4 LEDs Red, then Green, then Blue (1 second each) while logging each color to Serial.",
+            "marker": "  // [STEP 2.3] Cycle Red, Green, and Blue across all 4 LEDs",
+            "code": "  // Set RGB LEDs to Red\n  for (int i = 0; i < NUM_LEDS; i++) {\n    strip.setPixelColor(i, strip.Color(255, 0, 0));\n  }\n  strip.show();\n  Serial.println(\"RGB LED Status: RED\");\n  delay(1000);\n\n  // Set RGB LEDs to Green\n  for (int i = 0; i < NUM_LEDS; i++) {\n    strip.setPixelColor(i, strip.Color(0, 255, 0));\n  }\n  strip.show();\n  Serial.println(\"RGB LED Status: GREEN\");\n  delay(1000);\n\n  // Set RGB LEDs to Blue\n  for (int i = 0; i < NUM_LEDS; i++) {\n    strip.setPixelColor(i, strip.Color(0, 0, 255));\n  }\n  strip.show();\n  Serial.println(\"RGB LED Status: BLUE\");\n  delay(1000);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step3",
+      "number": 3,
+      "title": "Solar Panel Deployment: Servo Motors",
+      "duration": "15 min",
+      "summary": "Allocate ESP32 hardware PWM timers and command two SG90 micro servos (Pins 26 and 33) from 0\u00b0 to 180\u00b0.",
+      "concepts": [
+        "ESP32Servo Library",
+        "50Hz PWM",
+        "Hardware Timers",
+        "500\u20132400 \u00b5s Pulse Width"
+      ],
+      "requiredLibraries": [
+        "esp32servo"
+      ],
+      "templateFolder": "step3_servo_sweep",
+      "expectedSerialPattern": "Sweeping servos...",
+      "instructions": [
+        "Connect Servo 1 to GPIO 26 and Servo 2 to GPIO 33.",
+        "Install ESP32Servo from the Pre-Vetted Library Manager.",
+        "Load the Step 3 starter sketch, Verify, and Upload to your Maker-ESP32.",
+        "Confirm both servos sweep smoothly between 0\u00b0 and 180\u00b0."
+      ],
+      "tasks": [
+        {
+          "id": "s3_lib",
+          "label": "Install ESP32Servo library",
+          "autoCheck": "libs_installed"
+        },
+        {
+          "id": "s3_compile",
+          "label": "Compile Step 3 servo sweep sketch",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s3_upload",
+          "label": "Upload and verify dual servo sweep (0\u00b0\u2013180\u00b0)",
+          "autoCheck": "uploaded"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 3: Solar Panel Deployment - Dual Servo Sweep\n\n// [STEP 3.1] Include ESP32Servo & declare Servo 1 (26) and Servo 2 (33)\n\nvoid setup() {\n  // [STEP 3.2] Allocate hardware PWM timers & attach both servos\n}\n\nvoid loop() {\n  // [STEP 3.3] Sweep both servos from 0 to 180 degrees and back\n}\n",
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "Include ESP32Servo & Servo Objects",
+            "explanation": "Imports ESP32Servo and assigns GPIO 26 and GPIO 33 for the two solar panel deployment servos.",
+            "marker": "// [STEP 3.1] Include ESP32Servo & declare Servo 1 (26) and Servo 2 (33)",
+            "code": "#include <ESP32Servo.h>\n\nconst int SERVO_PIN1 = 26;\nconst int SERVO_PIN2 = 33;\n\nServo servo1;\nServo servo2;"
+          },
+          {
+            "id": "3.2",
+            "title": "Allocate Timers & Attach 50Hz Servos",
+            "explanation": "Reserves two ESP32 hardware PWM timers and configures standard 50Hz (500\u20132400 us) servo pulses.",
+            "marker": "  // [STEP 3.2] Allocate hardware PWM timers & attach both servos",
+            "code": "  Serial.begin(115200);\n  ESP32PWM::allocateTimer(0);\n  ESP32PWM::allocateTimer(1);\n  servo1.setPeriodHertz(50);\n  servo2.setPeriodHertz(50);\n  servo1.attach(SERVO_PIN1, 500, 2400);\n  servo2.attach(SERVO_PIN2, 500, 2400);\n  Serial.println(\"Sweeping servos...\");"
+          },
+          {
+            "id": "3.3",
+            "title": "Sweep Servos 0\u00b0 to 180\u00b0 & Back",
+            "explanation": "Steps both servos 10 degrees at a time from 0\u00b0 to 180\u00b0 and back to test full deployment range.",
+            "marker": "  // [STEP 3.3] Sweep both servos from 0 to 180 degrees and back",
+            "code": "  for (int pos = 0; pos <= 180; pos += 10) {\n    servo1.write(pos);\n    servo2.write(pos);\n    delay(50);\n  }\n  for (int pos = 180; pos >= 0; pos -= 10) {\n    servo1.write(pos);\n    servo2.write(pos);\n    delay(50);\n  }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step4",
+      "number": 4,
+      "title": "Reaction & Drive Motors (H-Bridge PWM)",
+      "duration": "15 min",
+      "summary": "Control DC motor speed (0\u2013255) and direction (Forward/Reverse/Stop) using the Maker-ESP32 onboard H-bridge drivers.",
+      "concepts": [
+        "H-Bridge Drivers",
+        "ledcAttach (5kHz, 8-bit)",
+        "Forward / Reverse / Stop"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "step4_dc_motors",
+      "expectedSerialPattern": "Testing Motor 1 Forward and Reverse...",
+      "instructions": [
+        "Ensure your external 6V\u201316V motor power supply is connected to the Maker-ESP32 motor rail and Motor 1 is wired to M1 (GPIO 27 & 13).",
+        "Load the Step 4 sketch and inspect driveMotor() and ledcAttach().",
+        "Verify and Upload the sketch, then watch Serial Monitor and Motor 1 cycle Forward, Stop, Reverse."
+      ],
+      "tasks": [
+        {
+          "id": "s4_compile",
+          "label": "Compile Step 4 motor driver sketch",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s4_upload",
+          "label": "Upload firmware to Maker-ESP32",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s4_serial",
+          "label": "Verify Motor 1 cycles Forward, Stop, and Reverse",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 4: Driving DC Motors with H-Bridge PWM\n\n// [STEP 4.1] Define Motor 1 pins (27, 13) & driveMotor() helper\n\nvoid setup() {\n  // [STEP 4.2] Attach 5kHz 8-bit LEDC PWM channels\n}\n\nvoid loop() {\n  // [STEP 4.3] Test Forward 75%, Stop, and Reverse 75%\n}\n",
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "Motor Pins & Signed driveMotor() Helper",
+            "explanation": "Defines H-bridge pins M1_A (27) and M1_B (13) and a helper that drives Forward (>0), Reverse (<0), or Stop (0).",
+            "marker": "// [STEP 4.1] Define Motor 1 pins (27, 13) & driveMotor() helper",
+            "code": "const int M1_A = 27;\nconst int M1_B = 13;\n\nvoid driveMotor(int pinA, int pinB, int speed) {\n  if (speed > 0) {\n    ledcWrite(pinA, speed);\n    ledcWrite(pinB, 0);\n  } else if (speed < 0) {\n    ledcWrite(pinA, 0);\n    ledcWrite(pinB, -speed);\n  } else {\n    ledcWrite(pinA, 0);\n    ledcWrite(pinB, 0);\n  }\n}"
+          },
+          {
+            "id": "4.2",
+            "title": "Attach LEDC PWM Channels",
+            "explanation": "Binds M1_A and M1_B to 5kHz, 8-bit (0\u2013255) hardware PWM channels using ESP32 Core ledcAttach().",
+            "marker": "  // [STEP 4.2] Attach 5kHz 8-bit LEDC PWM channels",
+            "code": "  Serial.begin(115200);\n  ledcAttach(M1_A, 5000, 8);\n  ledcAttach(M1_B, 5000, 8);\n  Serial.println(\"Testing Motor 1 Forward and Reverse...\");"
+          },
+          {
+            "id": "4.3",
+            "title": "Run Forward, Stop & Reverse Cycle",
+            "explanation": "Drives Motor 1 forward at 75% duty (191/255), brakes, reverses at 75%, and stops.",
+            "marker": "  // [STEP 4.3] Test Forward 75%, Stop, and Reverse 75%",
+            "code": "  Serial.println(\"M1 Forward 75% Speed\");\n  driveMotor(M1_A, M1_B, 191);\n  delay(2000);\n\n  Serial.println(\"M1 Stop\");\n  driveMotor(M1_A, M1_B, 0);\n  delay(1000);\n\n  Serial.println(\"M1 Reverse 75% Speed\");\n  driveMotor(M1_A, M1_B, -191);\n  delay(2000);\n\n  Serial.println(\"M1 Stop\");\n  driveMotor(M1_A, M1_B, 0);\n  delay(1000);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step5",
+      "number": 5,
+      "title": "Attitude Telemetry: BNO055 9-DOF IMU",
+      "duration": "15 min",
+      "summary": "Read live 3D orientation (Heading, Roll, Pitch) over the I2C bus (SDA=21, SCL=22) from the Adafruit BNO055 sensor.",
+      "concepts": [
+        "I2C Bus (SDA 21, SCL 22)",
+        "Address 0x28",
+        "Euler Angles (Heading, Roll, Pitch)"
+      ],
+      "requiredLibraries": [
+        "adafruit_unified_sensor",
+        "adafruit_bno055"
+      ],
+      "templateFolder": "step5_bno055_imu",
+      "expectedSerialPattern": "BNO055 Sensor Initialized Successfully!",
+      "instructions": [
+        "Wire the BNO055 to SDA (GPIO 21), SCL (GPIO 22), 3.3V, and GND.",
+        "Install Adafruit Unified Sensor and Adafruit BNO055 from Pre-Vetted Libraries.",
+        "Load Step 5, Verify, Upload, and tilt your CubeSat rig while watching live angles in the Serial Monitor."
+      ],
+      "tasks": [
+        {
+          "id": "s5_lib",
+          "label": "Install Adafruit Unified Sensor & Adafruit BNO055",
+          "autoCheck": "libs_installed"
+        },
+        {
+          "id": "s5_compile",
+          "label": "Compile Step 5 IMU telemetry sketch",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s5_upload",
+          "label": "Upload firmware to Maker-ESP32",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s5_serial",
+          "label": "See 'BNO055 Sensor Initialized Successfully!' & live Euler angles",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 5: Absolute Orientation Telemetry (BNO055 9-DOF IMU)\n\n// [STEP 5.1] Include I2C & Adafruit BNO055 libraries (address 0x28)\n\nvoid setup() {\n  // [STEP 5.2] Initialize I2C (SDA=21, SCL=22) & detect BNO055\n}\n\nvoid loop() {\n  // [STEP 5.3] Read Euler angles (Heading, Roll, Pitch)\n}\n",
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "Include Wire & BNO055 Sensor Libraries",
+            "explanation": "Imports I2C (Wire.h), Adafruit Unified Sensor, and Adafruit BNO055 targeting I2C address 0x28.",
+            "marker": "// [STEP 5.1] Include I2C & Adafruit BNO055 libraries (address 0x28)",
+            "code": "#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_BNO055.h>\n\nAdafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire);"
+          },
+          {
+            "id": "5.2",
+            "title": "Start I2C Bus & Initialize BNO055",
+            "explanation": "Configures Maker-ESP32 I2C pins (SDA=21, SCL=22), verifies BNO055 responds, and enables external crystal.",
+            "marker": "  // [STEP 5.2] Initialize I2C (SDA=21, SCL=22) & detect BNO055",
+            "code": "  Serial.begin(115200);\n  Wire.begin(21, 22);\n\n  if (!bno.begin()) {\n    Serial.println(\"BNO055 not detected! Check wiring.\");\n    while (1);\n  }\n\n  bno.setExtCrystalUse(true);\n  Serial.println(\"BNO055 Sensor Initialized Successfully!\");"
+          },
+          {
+            "id": "5.3",
+            "title": "Stream Heading, Roll & Pitch Angles",
+            "explanation": "Queries fused Euler orientation 4 times per second and prints Heading, Roll, and Pitch in degrees.",
+            "marker": "  // [STEP 5.3] Read Euler angles (Heading, Roll, Pitch)",
+            "code": "  sensors_event_t event;\n  bno.getEvent(&event, Adafruit_BNO055::VECTOR_EULER);\n\n  Serial.print(\"Heading: \"); Serial.print(event.orientation.x, 1);\n  Serial.print(\"\u00b0 | Roll: \"); Serial.print(event.orientation.y, 1);\n  Serial.print(\"\u00b0 | Pitch: \"); Serial.print(event.orientation.z, 1);\n  Serial.println(\"\u00b0\");\n\n  delay(250);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step6",
+      "number": 6,
+      "title": "Dynamic Wi-Fi Provisioning (WiFiManager)",
+      "duration": "15 min",
+      "summary": "Connect your CubeSat to local Wi-Fi without hardcoding classroom passwords using a captive portal.",
+      "concepts": [
+        "WiFi Station Mode",
+        "Captive Portal (ESP32_Satellite_Config)",
+        "NVS Wi-Fi Credentials"
+      ],
+      "requiredLibraries": [
+        "wifimanager"
+      ],
+      "templateFolder": "step7_wifimanager",
+      "expectedSerialPattern": "WiFi Connected successfully via WiFiManager!",
+      "instructions": [
+        "Install WiFiManager from Pre-Vetted Libraries.",
+        "Load the Step 6 (WiFiManager) sketch, Verify, and Upload.",
+        "If no Wi-Fi is saved yet, connect your laptop or phone to 'ESP32_Satellite_Config' (password: password123) and enter your Wi-Fi network.",
+        "Watch the Serial Monitor for your CubeSat's assigned IP Address!"
+      ],
+      "tasks": [
+        {
+          "id": "s6_lib",
+          "label": "Install WiFiManager library",
+          "autoCheck": "libs_installed"
+        },
+        {
+          "id": "s6_upload",
+          "label": "Compile and upload WiFiManager sketch",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s6_serial",
+          "label": "Confirm Wi-Fi connection & IP address in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 6: Dynamic Wi-Fi Provisioning with WiFiManager\n\n// [STEP 6.1] Include WiFi & WiFiManager headers\n\nvoid setup() {\n  // [STEP 6.2] Set Wi-Fi Station mode & start WiFiManager portal\n  // [STEP 6.3] Print assigned IP Address or restart on timeout\n}\n\nvoid loop() {\n}\n",
+        "sections": [
+          {
+            "id": "6.1",
+            "title": "Include WiFi & WiFiManager Libraries",
+            "explanation": "Loads ESP32 WiFi support and tzapu's WiFiManager so classroom passwords never need hardcoding.",
+            "marker": "// [STEP 6.1] Include WiFi & WiFiManager headers",
+            "code": "#include <WiFi.h>\n#include <WiFiManager.h>"
+          },
+          {
+            "id": "6.2",
+            "title": "Launch WiFiManager Captive Portal",
+            "explanation": "Explicitly sets WIFI_STA mode and auto-connects (or opens AP 'ESP32_Satellite_Config' with password 'password123').",
+            "marker": "  // [STEP 6.2] Set Wi-Fi Station mode & start WiFiManager portal",
+            "code": "  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);\n  WiFiManager wm;\n  bool res = wm.autoConnect(\"ESP32_Satellite_Config\", \"password123\");"
+          },
+          {
+            "id": "6.3",
+            "title": "Verify Connection & Print IP Address",
+            "explanation": "Prints the ESP32's local network IP address when connected so you can reach it from the IDE.",
+            "marker": "  // [STEP 6.3] Print assigned IP Address or restart on timeout",
+            "code": "  if (!res) {\n    Serial.println(\"Failed to connect or hit portal timeout. Restarting...\");\n    ESP.restart();\n  } else {\n    Serial.println(\"WiFi Connected successfully via WiFiManager!\");\n    Serial.print(\"IP Address: \");\n    Serial.println(WiFi.localIP());\n  }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step7",
+      "number": 7,
+      "title": "Modular Satellite API & mDNS Firmware",
+      "duration": "20 min",
+      "summary": "Flash the lean CubeSat API & WebSocket firmware once! Unlike monolithic sketches, the HTML/JS interface stays out of ESP32 flash and connects over the network.",
+      "concepts": [
+        "ESPAsyncWebServer & AsyncTCP",
+        "mDNS (mysatellite.local)",
+        "NVS Preferences",
+        "REST + WebSocket API"
+      ],
+      "requiredLibraries": [
+        "adafruit_neopixel",
+        "esp32servo",
+        "adafruit_unified_sensor",
+        "adafruit_bno055",
+        "wifimanager",
+        "asynctcp",
+        "esp_async_webserver",
+        "arduinojson"
+      ],
+      "templateFolder": "step8_satellite_api",
+      "expectedSerialPattern": "Satellite API & WebSocket server online!",
+      "instructions": [
+        "Click 'Install All Kit Libraries' so AsyncTCP, ESP Async WebServer, and ArduinoJson are ready.",
+        "Load the Step 7 Modular Satellite API Firmware.",
+        "Notice there is NO giant HTML string inside the sketch! Instead it exposes /ws, /api/status, /api/config, /api/servo, /api/motor, and /api/estop.",
+        "Verify and Upload once, then confirm 'Satellite API & WebSocket server online!' in the Serial Monitor."
+      ],
+      "tasks": [
+        {
+          "id": "s7_lib",
+          "label": "Install all required kit libraries",
+          "autoCheck": "libs_installed"
+        },
+        {
+          "id": "s7_compile",
+          "label": "Compile Modular Satellite API firmware",
+          "autoCheck": "compiled"
+        },
+        {
+          "id": "s7_upload",
+          "label": "Upload firmware to Maker-ESP32",
+          "autoCheck": "uploaded"
+        },
+        {
+          "id": "s7_serial",
+          "label": "Confirm API & WebSocket server online in Serial Monitor",
+          "autoCheck": "serial_match"
+        }
+      ],
+      "explainer": {
+        "scaffold": "// Lesson 7: Modular Satellite Control API Firmware (Zero Embedded HTML!)\n// Add each module below by clicking the comment placeholder lines.\n\n// [STEP 7.1] Includes, pins, WiFi/WebSocket server & hot-config state\n\n// [STEP 7.2] Onboard LED, H-Bridge motor & Emergency Stop helpers\n\n// [STEP 7.3] JSON /api/status builder & live /api/config updater\n\n// [STEP 7.4] WebSocket command parser & client event handlers\n\n// [STEP 7.5] Setup hardware, WiFiManager, mDNS, CORS REST API & loop()\n",
+        "sections": [
+          {
+            "id": "7.1",
+            "title": "Libraries, Hardware Pins & Hot-Config State",
+            "explanation": "Brings together WiFiManager, AsyncWebServer, Servo, BNO055, NeoPixel, NVS Preferences, and ArduinoJson.",
+            "marker": "// [STEP 7.1] Includes, pins, WiFi/WebSocket server & hot-config state",
+            "code": "// Step 8: Modular Satellite Control API Firmware (No Embedded HTML!)\n// Frontend UI runs locally inside FSPA Dev Studio and connects via HTTP REST + WebSocket.\n\n#include <WiFi.h>\n#include <WiFiManager.h>\n#include <ESPAsyncWebServer.h>\n#include <ESP32Servo.h>\n#include <Preferences.h>\n#include <ESPmDNS.h>\n#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_BNO055.h>\n#include <utility/imumaths.h>\n#include <Adafruit_NeoPixel.h>\n#include <ArduinoJson.h>\n\n// Onboard WS2812B RGB LEDs\nconst int RGB_LED_PIN = 16;\nconst int NUM_LEDS = 4;\nAdafruit_NeoPixel strip(NUM_LEDS, RGB_LED_PIN, NEO_GRB + NEO_KHZ800);\n\n// Dual Servos (Solar Panel Actuators)\nconst int SERVO_PIN1 = 26;\nconst int SERVO_PIN2 = 33;\nServo myServo1;\nServo myServo2;\nPreferences preferences;\n\n// BNO055 9-DOF IMU Sensor (Address 0x28 on I2C Pins 21 & 22)\nAdafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire);\nbool imuOnline = false;\n\n// Maker-ESP32 H-Bridge Motor Driver Pins (M1, M2, M3)\nconst int M1_A = 27, M1_B = 13;\nconst int M2_A = 4,  M2_B = 2;\nconst int M3_A = 17, M3_B = 12;\n\nAsyncWebServer server(80);\nAsyncWebSocket ws(\"/ws\");\n\n// Live Actuator & Sensor State\nint currentAngle1 = 90, targetAngle1 = 90;\nint currentAngle2 = 90, targetAngle2 = 90;\nint motorSpeeds[3] = {0, 0, 0};\nfloat latestHeading = 0.0, latestRoll = 0.0, latestPitch = 0.0;\n\n// Hot-Configurable Settings (changeable via /api/config without reflashing!)\nunsigned long moveInterval = 25;\nunsigned long imuInterval = 250;\nint servoMinAngle = 0;\nint servoMaxAngle = 180;\nuint8_t ledR = 0, ledG = 173, ledB = 181;\n\nunsigned long lastMoveTime = 0;\nunsigned long lastImuTime = 0;\nbool saveNeeded = false;"
+          },
+          {
+            "id": "7.2",
+            "title": "LEDs, Motor Drivers & Emergency Stop All",
+            "explanation": "Adds helper functions for the 4 WS2812B LEDs, 3 H-bridge motors (M1\u2013M3), and fail-safe Emergency Stop.",
+            "marker": "// [STEP 7.2] Onboard LED, H-Bridge motor & Emergency Stop helpers",
+            "code": "void setAllLeds(uint8_t r, uint8_t g, uint8_t b) {\n  for (int i = 0; i < NUM_LEDS; i++) {\n    strip.setPixelColor(i, strip.Color(r, g, b));\n  }\n  strip.show();\n}\n\nvoid driveMotor(int pinA, int pinB, int speed) {\n  if (speed > 0) {\n    ledcWrite(pinA, speed);\n    ledcWrite(pinB, 0);\n  } else if (speed < 0) {\n    ledcWrite(pinA, 0);\n    ledcWrite(pinB, -speed);\n  } else {\n    ledcWrite(pinA, 0);\n    ledcWrite(pinB, 0);\n  }\n}\n\nvoid setMotorByIndex(int idx, int effectiveSpeed) {\n  effectiveSpeed = constrain(effectiveSpeed, -255, 255);\n  motorSpeeds[idx] = effectiveSpeed;\n  if (idx == 0) driveMotor(M1_A, M1_B, effectiveSpeed);\n  else if (idx == 1) driveMotor(M2_A, M2_B, effectiveSpeed);\n  else if (idx == 2) driveMotor(M3_A, M3_B, effectiveSpeed);\n}\n\nvoid emergencyStopAll() {\n  setMotorByIndex(0, 0);\n  setMotorByIndex(1, 0);\n  setMotorByIndex(2, 0);\n  setAllLeds(255, 40, 40);\n  Serial.println(\"EMERGENCY STOP TRIGGERED: All motors halted.\");\n  ws.textAll(\"ESTOP:OK\");\n}"
+          },
+          {
+            "id": "7.3",
+            "title": "JSON Status & Hot-Reconfigurable Config API",
+            "explanation": "Builds the JSON payload for /api/status and lets /api/config change IMU rate, servo speed, and LED color without reflashing.",
+            "marker": "// [STEP 7.3] JSON /api/status builder & live /api/config updater",
+            "code": "String buildStatusJson() {\n  JsonDocument doc;\n  doc[\"device\"] = \"NULLLAB Maker-ESP32\";\n  doc[\"hostname\"] = \"mysatellite.local\";\n  doc[\"ip\"] = WiFi.localIP().toString();\n  doc[\"rssi\"] = WiFi.RSSI();\n  doc[\"freeHeap\"] = ESP.getFreeHeap();\n\n  JsonObject imu = doc[\"imu\"].to<JsonObject>();\n  imu[\"connected\"] = imuOnline;\n  imu[\"heading\"] = latestHeading;\n  imu[\"roll\"] = latestRoll;\n  imu[\"pitch\"] = latestPitch;\n\n  JsonObject servos = doc[\"servos\"].to<JsonObject>();\n  servos[\"servo1\"] = currentAngle1;\n  servos[\"servo2\"] = currentAngle2;\n\n  JsonObject motors = doc[\"motors\"].to<JsonObject>();\n  motors[\"M1\"] = motorSpeeds[0];\n  motors[\"M2\"] = motorSpeeds[1];\n  motors[\"M3\"] = motorSpeeds[2];\n\n  JsonObject cfg = doc[\"config\"].to<JsonObject>();\n  cfg[\"imuIntervalMs\"] = imuInterval;\n  cfg[\"servoMoveIntervalMs\"] = moveInterval;\n  cfg[\"servoMinAngle\"] = servoMinAngle;\n  cfg[\"servoMaxAngle\"] = servoMaxAngle;\n  JsonArray led = cfg[\"ledColor\"].to<JsonArray>();\n  led.add(ledR);\n  led.add(ledG);\n  led.add(ledB);\n\n  String out;\n  serializeJson(doc, out);\n  return out;\n}\n\nvoid applyConfigJson(JsonDocument &doc) {\n  if (!doc[\"imuIntervalMs\"].isNull()) {\n    imuInterval = constrain(doc[\"imuIntervalMs\"].as<int>(), 50, 2000);\n    preferences.putULong(\"imuInt\", imuInterval);\n  }\n  if (!doc[\"servoMoveIntervalMs\"].isNull()) {\n    moveInterval = constrain(doc[\"servoMoveIntervalMs\"].as<int>(), 5, 200);\n    preferences.putULong(\"moveInt\", moveInterval);\n  }\n  if (!doc[\"servoMinAngle\"].isNull()) {\n    servoMinAngle = constrain(doc[\"servoMinAngle\"].as<int>(), 0, 170);\n    preferences.putInt(\"sMin\", servoMinAngle);\n  }\n  if (!doc[\"servoMaxAngle\"].isNull()) {\n    servoMaxAngle = constrain(doc[\"servoMaxAngle\"].as<int>(), servoMinAngle + 10, 180);\n    preferences.putInt(\"sMax\", servoMaxAngle);\n  }\n  if (doc[\"ledColor\"].is<JsonArray>()) {\n    JsonArray arr = doc[\"ledColor\"].as<JsonArray>();\n    if (arr.size() >= 3) {\n      ledR = constrain(arr[0].as<int>(), 0, 255);\n      ledG = constrain(arr[1].as<int>(), 0, 255);\n      ledB = constrain(arr[2].as<int>(), 0, 255);\n      setAllLeds(ledR, ledG, ledB);\n    }\n  }\n}"
+          },
+          {
+            "id": "7.4",
+            "title": "WebSocket Command & Telemetry Handlers",
+            "explanation": "Parses real-time SERVO, M1/M2/M3, LED, and ESTOP:ALL commands sent from the IDE's Web Control Panel.",
+            "marker": "// [STEP 7.4] WebSocket command parser & client event handlers",
+            "code": "void handleWebSocketMessage(void *arg, uint8_t *data, size_t len) {\n  AwsFrameInfo *info = (AwsFrameInfo*)arg;\n  if (!(info->final && info->index == 0 && info->len == len && info->opcode == WS_TEXT)) {\n    return;\n  }\n\n  data[len] = 0;\n  String msg = String((char*)data);\n\n  if (msg == \"ESTOP:ALL\") {\n    emergencyStopAll();\n    return;\n  }\n\n  int firstColon = msg.indexOf(':');\n  if (firstColon <= 0) return;\n\n  String prefix = msg.substring(0, firstColon);\n  if (prefix == \"SERVO\") {\n    int secondColon = msg.indexOf(':', firstColon + 1);\n    int thirdColon = msg.indexOf(':', secondColon + 1);\n    int servoId = msg.substring(firstColon + 1, secondColon).toInt();\n    int val = msg.substring(secondColon + 1, thirdColon).toInt();\n    int sync = msg.substring(thirdColon + 1).toInt();\n\n    val = constrain(val, servoMinAngle, servoMaxAngle);\n    if (sync == 1) {\n      targetAngle1 = val;\n      targetAngle2 = val;\n    } else {\n      if (servoId == 1) targetAngle1 = val;\n      if (servoId == 2) targetAngle2 = val;\n    }\n  } else if (prefix == \"M1\" || prefix == \"M2\" || prefix == \"M3\") {\n    int secondColon = msg.indexOf(':', firstColon + 1);\n    String direction = msg.substring(firstColon + 1, secondColon);\n    int speed = constrain(msg.substring(secondColon + 1).toInt(), 0, 255);\n\n    int effectiveSpeed = 0;\n    if (direction == \"FWD\") effectiveSpeed = speed;\n    else if (direction == \"REV\") effectiveSpeed = -speed;\n\n    int idx = (prefix == \"M1\") ? 0 : (prefix == \"M2\" ? 1 : 2);\n    setMotorByIndex(idx, effectiveSpeed);\n  } else if (prefix == \"LED\") {\n    int c2 = msg.indexOf(':', firstColon + 1);\n    int c3 = msg.indexOf(':', c2 + 1);\n    if (c2 > 0 && c3 > 0) {\n      ledR = constrain(msg.substring(firstColon + 1, c2).toInt(), 0, 255);\n      ledG = constrain(msg.substring(c2 + 1, c3).toInt(), 0, 255);\n      ledB = constrain(msg.substring(c3 + 1).toInt(), 0, 255);\n      setAllLeds(ledR, ledG, ledB);\n    }\n  }\n}\n\nvoid onEvent(AsyncWebSocket *server, AsyncWebSocketClient *client, AwsEventType type,\n             void *arg, uint8_t *data, size_t len) {\n  if (type == WS_EVT_CONNECT) {\n    client->text(\"SERVO:\" + String(currentAngle1) + \":\" + String(currentAngle2));\n  } else if (type == WS_EVT_DATA) {\n    handleWebSocketMessage(arg, data, len);\n  }\n}"
+          },
+          {
+            "id": "7.5",
+            "title": "Setup, mDNS, CORS REST Routes & Non-Blocking Loop",
+            "explanation": "Initializes peripherals, starts mysatellite.local mDNS, enables CORS for the local Web Panel, and streams live BNO055 orientation.",
+            "marker": "// [STEP 7.5] Setup hardware, WiFiManager, mDNS, CORS REST API & loop()",
+            "code": "void setup() {\n  Serial.begin(115200);\n\n  strip.begin();\n  strip.clear();\n  strip.show();\n\n  Wire.begin(21, 22);\n\n  // Restore saved angles and hot-config parameters from NVS\n  preferences.begin(\"servostore\", false);\n  currentAngle1 = preferences.getInt(\"pos1\", 90);\n  currentAngle2 = preferences.getInt(\"pos2\", 90);\n  targetAngle1 = currentAngle1;\n  targetAngle2 = currentAngle2;\n  imuInterval = preferences.getULong(\"imuInt\", 250);\n  moveInterval = preferences.getULong(\"moveInt\", 25);\n  servoMinAngle = preferences.getInt(\"sMin\", 0);\n  servoMaxAngle = preferences.getInt(\"sMax\", 180);\n\n  ESP32PWM::allocateTimer(0);\n  ESP32PWM::allocateTimer(1);\n  myServo1.setPeriodHertz(50);\n  myServo2.setPeriodHertz(50);\n  myServo1.attach(SERVO_PIN1, 500, 2400);\n  myServo2.attach(SERVO_PIN2, 500, 2400);\n  myServo1.write(currentAngle1);\n  myServo2.write(currentAngle2);\n\n  ledcAttach(M1_A, 5000, 8); ledcAttach(M1_B, 5000, 8);\n  ledcAttach(M2_A, 5000, 8); ledcAttach(M2_B, 5000, 8);\n  ledcAttach(M3_A, 5000, 8); ledcAttach(M3_B, 5000, 8);\n  emergencyStopAll();\n  setAllLeds(0, 0, 0);\n\n  // Step 0: WiFiManager\n  WiFi.mode(WIFI_STA);\n  strip.setPixelColor(0, strip.Color(127, 127, 0));\n  strip.show();\n\n  WiFiManager wm;\n  wm.setConnectTimeout(15);\n  wm.setConfigPortalTimeout(120);\n  Serial.println(\"WiFiManager starting: Connecting saved Wi-Fi or opening ESP32_Satellite_Config...\");\n  if (!wm.autoConnect(\"ESP32_Satellite_Config\", \"password123\")) {\n    Serial.println(\"Wi-Fi connection failed. Restarting...\");\n    strip.setPixelColor(0, strip.Color(127, 0, 0));\n    strip.show();\n    delay(3000);\n    ESP.restart();\n  }\n  Serial.print(\"Wi-Fi Connected! IP Address: \");\n  Serial.println(WiFi.localIP());\n  strip.setPixelColor(0, strip.Color(0, 127, 0));\n  strip.show();\n\n  // Step 1: mDNS\n  strip.setPixelColor(1, strip.Color(127, 127, 0));\n  strip.show();\n  if (MDNS.begin(\"mysatellite\")) {\n    Serial.println(\"mDNS responder started: http://mysatellite.local\");\n    strip.setPixelColor(1, strip.Color(0, 127, 0));\n  } else {\n    Serial.println(\"Error setting up mDNS responder!\");\n    strip.setPixelColor(1, strip.Color(127, 0, 0));\n  }\n  strip.show();\n\n  // Step 2: CORS + Async HTTP API & WebSocket\n  strip.setPixelColor(2, strip.Color(127, 127, 0));\n  strip.show();\n\n  DefaultHeaders::Instance().addHeader(\"Access-Control-Allow-Origin\", \"*\");\n  DefaultHeaders::Instance().addHeader(\"Access-Control-Allow-Methods\", \"GET, POST, OPTIONS\");\n  DefaultHeaders::Instance().addHeader(\"Access-Control-Allow-Headers\", \"Content-Type\");\n\n  ws.onEvent(onEvent);\n  server.addHandler(&ws);\n\n  server.on(\"/\", HTTP_GET, [](AsyncWebServerRequest *request) {\n    request->send(200, \"application/json\",\n      \"{\\\"status\\\":\\\"online\\\",\\\"mode\\\":\\\"FSPA Modular Satellite API\\\",\\\"ws\\\":\\\"/ws\\\",\\\"api\\\":\\\"/api/status\\\"}\");\n  });\n\n  server.on(\"/api/status\", HTTP_GET, [](AsyncWebServerRequest *request) {\n    request->send(200, \"application/json\", buildStatusJson());\n  });\n\n  server.on(\"/api/estop\", HTTP_POST, [](AsyncWebServerRequest *request) {\n    emergencyStopAll();\n    request->send(200, \"application/json\", \"{\\\"estop\\\":true}\");\n  });\n\n  server.on(\"/api/config\", HTTP_POST, [](AsyncWebServerRequest *request) {}, nullptr,\n    [](AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total) {\n      JsonDocument doc;\n      if (deserializeJson(doc, data, len) == DeserializationError::Ok) {\n        applyConfigJson(doc);\n        request->send(200, \"application/json\", buildStatusJson());\n      } else {\n        request->send(400, \"application/json\", \"{\\\"error\\\":\\\"Invalid JSON\\\"}\");\n      }\n    }\n  );\n\n  server.on(\"/api/servo\", HTTP_POST, [](AsyncWebServerRequest *request) {}, nullptr,\n    [](AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total) {\n      JsonDocument doc;\n      if (deserializeJson(doc, data, len) == DeserializationError::Ok) {\n        int id = doc[\"id\"] | 1;\n        int angle = constrain(doc[\"angle\"] | 90, servoMinAngle, servoMaxAngle);\n        bool sync = doc[\"sync\"] | false;\n        if (sync) { targetAngle1 = angle; targetAngle2 = angle; }\n        else if (id == 1) targetAngle1 = angle;\n        else if (id == 2) targetAngle2 = angle;\n        request->send(200, \"application/json\", buildStatusJson());\n      } else {\n        request->send(400, \"application/json\", \"{\\\"error\\\":\\\"Invalid JSON\\\"}\");\n      }\n    }\n  );\n\n  server.on(\"/api/motor\", HTTP_POST, [](AsyncWebServerRequest *request) {}, nullptr,\n    [](AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total) {\n      JsonDocument doc;\n      if (deserializeJson(doc, data, len) == DeserializationError::Ok) {\n        String m = doc[\"motor\"] | \"M1\";\n        String dir = doc[\"direction\"] | \"STOP\";\n        int spd = constrain(doc[\"speed\"] | 0, 0, 255);\n        int eff = (dir == \"FWD\") ? spd : (dir == \"REV\" ? -spd : 0);\n        int idx = (m == \"M1\") ? 0 : (m == \"M2\" ? 1 : 2);\n        setMotorByIndex(idx, eff);\n        request->send(200, \"application/json\", buildStatusJson());\n      } else {\n        request->send(400, \"application/json\", \"{\\\"error\\\":\\\"Invalid JSON\\\"}\");\n      }\n    }\n  );\n\n  server.onNotFound([](AsyncWebServerRequest *request) {\n    if (request->method() == HTTP_OPTIONS) {\n      request->send(204);\n    } else {\n      request->send(404, \"application/json\", \"{\\\"error\\\":\\\"Not found\\\"}\");\n    }\n  });\n\n  server.begin();\n  Serial.println(\"Satellite API & WebSocket server online!\");\n  strip.setPixelColor(2, strip.Color(0, 127, 0));\n  strip.show();\n\n  // Step 3: BNO055 IMU\n  strip.setPixelColor(3, strip.Color(127, 127, 0));\n  strip.show();\n  if (!bno.begin()) {\n    Serial.println(\"Warning: BNO055 not detected at address 0x28!\");\n    strip.setPixelColor(3, strip.Color(127, 0, 0));\n    imuOnline = false;\n  } else {\n    bno.setExtCrystalUse(true);\n    Serial.println(\"BNO055 initialized successfully!\");\n    strip.setPixelColor(3, strip.Color(0, 127, 0));\n    imuOnline = true;\n  }\n  strip.show();\n\n  delay(1000);\n  strip.clear();\n  strip.show();\n}\n\nvoid loop() {\n  ws.cleanupClients();\n  unsigned long now = millis();\n\n  if (now - lastMoveTime >= moveInterval) {\n    lastMoveTime = now;\n    bool moved = false;\n\n    if (currentAngle1 != targetAngle1) {\n      currentAngle1 += (currentAngle1 < targetAngle1) ? 1 : -1;\n      myServo1.write(currentAngle1);\n      moved = true;\n    }\n    if (currentAngle2 != targetAngle2) {\n      currentAngle2 += (currentAngle2 < targetAngle2) ? 1 : -1;\n      myServo2.write(currentAngle2);\n      moved = true;\n    }\n\n    if (moved) {\n      ws.textAll(\"SERVO:\" + String(currentAngle1) + \":\" + String(currentAngle2));\n      saveNeeded = true;\n    } else if (saveNeeded) {\n      preferences.putInt(\"pos1\", currentAngle1);\n      preferences.putInt(\"pos2\", currentAngle2);\n      saveNeeded = false;\n    }\n  }\n\n  if (imuOnline && (now - lastImuTime >= imuInterval)) {\n    lastImuTime = now;\n    sensors_event_t event;\n    bno.getEvent(&event, Adafruit_BNO055::VECTOR_EULER);\n    latestHeading = event.orientation.x;\n    latestRoll = event.orientation.y;\n    latestPitch = event.orientation.z;\n\n    String imuMsg = \"IMU:\" + String(latestHeading, 1) + \":\" +\n                    String(latestRoll, 1) + \":\" + String(latestPitch, 1);\n    ws.textAll(imuMsg);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step8",
+      "number": 8,
+      "title": "Local Web Control Panel & Hot Config",
+      "duration": "20 min",
+      "summary": "Edit and run the frontend Satellite Web Control Panel right inside FSPA Dev Studio\u2014live-reloading UI changes and hot-tuning ESP32 settings without reflashing!",
+      "concepts": [
+        "Decoupled Local Web UI",
+        "WebSocket Telemetry Streaming",
+        "Hot-Config API (/api/config)",
+        "Mission Verification"
+      ],
+      "requiredLibraries": [],
+      "templateFolder": "web_panel",
+      "instructions": [
+        "Open the Web Control Panel view on the right (or top toolbar 'Web Panel' button).",
+        "Enter 'mysatellite.local' or click the auto-detected IP address pill from the Serial Monitor.",
+        "Test moving both servos with 'Link Servos Together', drive M1/M2/M3 at 50%, hit Emergency Stop All, and tilt your rig to see live BNO055 orientation.",
+        "Edit web/index.html or web/style.css in the editor and save (Cmd/Ctrl+S) \u2014 watch your Web Control Panel update instantly without rebuilding the ESP32 firmware!",
+        "Use the Hot Configuration card to change IMU stream rate or onboard RGB LED color live via POST /api/config."
+      ],
+      "tasks": [
+        {
+          "id": "s8_connect",
+          "label": "Connect Local Web Panel to ESP32 (mysatellite.local or IP)",
+          "autoCheck": "panel_connected"
+        },
+        {
+          "id": "s8_servos",
+          "label": "Test dual servos + Link Servos Together",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_motors",
+          "label": "Test M1/M2/M3 Forward/Reverse & Emergency Stop All",
+          "autoCheck": "manual"
+        },
+        {
+          "id": "s8_hotcfg",
+          "label": "Update IMU rate or RGB LED color via Hot Config API without reflashing",
+          "autoCheck": "manual"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "libraries": [
+    {
+      "id": "adafruit_neopixel",
+      "displayName": "Adafruit NeoPixel",
+      "arduinoCliName": "Adafruit NeoPixel",
+      "header": "Adafruit_NeoPixel.h",
+      "author": "Adafruit",
+      "category": "Indicators & LEDs",
+      "usedInSteps": ["step2", "step7", "step8"],
+      "description": "Controls the 4 onboard WS2812B RGB status LEDs on GPIO 16."
+    },
+    {
+      "id": "esp32servo",
+      "displayName": "ESP32Servo",
+      "arduinoCliName": "ESP32Servo",
+      "header": "ESP32Servo.h",
+      "author": "Kevin Harrington, John K. Bennett",
+      "category": "Actuators & Servos",
+      "usedInSteps": ["step3", "step7", "step8"],
+      "description": "Hardware PWM servo control (50Hz, 0°–180°) for CubeSat solar panel deployment linkages."
+    },
+    {
+      "id": "adafruit_unified_sensor",
+      "displayName": "Adafruit Unified Sensor",
+      "arduinoCliName": "Adafruit Unified Sensor",
+      "header": "Adafruit_Sensor.h",
+      "author": "Adafruit",
+      "category": "Sensors & Telemetry",
+      "usedInSteps": ["step5", "step7", "step8"],
+      "description": "Required base sensor abstraction layer for Adafruit BNO055 IMU telemetry."
+    },
+    {
+      "id": "adafruit_bno055",
+      "displayName": "Adafruit BNO055",
+      "arduinoCliName": "Adafruit BNO055",
+      "header": "Adafruit_BNO055.h",
+      "author": "Adafruit",
+      "category": "Sensors & Telemetry",
+      "usedInSteps": ["step5", "step7", "step8"],
+      "description": "Reads 9-DOF Heading, Roll, and Pitch orientation from the BNO055 chip over I2C (0x28)."
+    },
+    {
+      "id": "wifimanager",
+      "displayName": "WiFiManager",
+      "arduinoCliName": "WiFiManager",
+      "header": "WiFiManager.h",
+      "author": "tzapu",
+      "category": "Networking & Provisioning",
+      "usedInSteps": ["step6", "step7", "step8"],
+      "description": "Creates the ESP32_Satellite_Config captive portal so students can configure Wi-Fi without hardcoding passwords."
+    },
+    {
+      "id": "asynctcp",
+      "displayName": "AsyncTCP",
+      "arduinoCliName": "AsyncTCP",
+      "header": "AsyncTCP.h",
+      "author": "ESP32Async",
+      "category": "Web & Streaming API",
+      "usedInSteps": ["step7", "step8"],
+      "description": "Non-blocking TCP foundation required by ESP Async WebServer for real-time WebSocket telemetry."
+    },
+    {
+      "id": "esp_async_webserver",
+      "displayName": "ESP Async WebServer",
+      "arduinoCliName": "ESP Async WebServer",
+      "header": "ESPAsyncWebServer.h",
+      "author": "ESP32Async",
+      "category": "Web & Streaming API",
+      "usedInSteps": ["step7", "step8"],
+      "description": "Hosts the CubeSat HTTP API and WebSocket (/ws) stream without blocking servo or motor loops."
+    },
+    {
+      "id": "arduinojson",
+      "displayName": "ArduinoJson",
+      "arduinoCliName": "ArduinoJson",
+      "header": "ArduinoJson.h",
+      "author": "Benoit Blanchon",
+      "category": "Web & Streaming API",
+      "usedInSteps": ["step7", "step8"],
+      "description": "Parses and serializes JSON status and hot-reconfigurable satellite settings via /api/config."
+    }
+  ]
+}

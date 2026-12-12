@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSPA Dev Studio — CubeSat IDE</title>
+  <link rel="stylesheet" href="/styles/ide.css" />
+</head>
+<body>
+  <!-- Startup Mission Hub & Onboarding Screen (shown on launch before code editor) -->
+  <div id="startupScreen" class="startup-screen"></div>
+
+  <div id="app" class="ide-shell hidden">
+    <!-- Top Arduino-style Toolbar -->
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button id="btnMissionHub" class="icon-btn" title="Back to Mission Hub & Progress Screen">
+          <span class="btn-icon">&#8962;</span>
+          <span>Mission Hub</span>
+        </button>
+
+        <div class="brand">
+          <span class="brand-badge">FSPA</span>
+          <span class="brand-name" id="toolbarPathBadge">Dev Studio</span>
+        </div>
+
+        <div class="tool-actions">
+          <button id="btnVerify" class="icon-btn primary-action" title="Verify / Compile Sketch (Cmd/Ctrl+R)">
+            <span class="btn-icon">&#10003;</span>
+            <span>Verify</span>
+          </button>
+          <button id="btnUpload" class="icon-btn primary-action" title="Upload Firmware to ESP32 (Cmd/Ctrl+U)">
+            <span class="btn-icon">&#8594;</span>
+            <span>Upload</span>
+          </button>
+          <button id="btnClearBoard" class="icon-btn" title="Turn off LEDs/motors or erase previous program from board">
+            <span class="btn-icon">&#9108;</span>
+            <span>Clear Board</span>
+          </button>
+          <button id="btnSave" class="icon-btn" title="Save Current File (Cmd/Ctrl+S)">
+            <span class="btn-icon">&#128190;</span>
+            <span>Save</span>
+          </button>
+        </div>
+
+        <div class="selectors">
+          <label class="select-group">
+            <span>Board</span>
+            <select id="boardSelect" title="Scoped to vetted kit boards"></select>
+          </label>
+          <label class="select-group">
+            <span>Port</span>
+            <select id="portSelect" title="Select Maker-ESP32 USB Serial Port"></select>
+          </label>
+          <button id="btnRefreshPorts" class="icon-btn compact" title="Rescan Serial Ports">&#8635;</button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button id="btnUpdates" class="icon-btn" title="Check for Application & Lesson Plan Updates">
+          <span id="btnUpdatesText">v0.1.0 &bull; Lessons v1.0.0</span>
+        </button>
+        <button id="btnProgressPill" class="progress-pill" title="Open Tutorial Progress">
+          <span id="toolbarProgressText">Mission: 0%</span>
+        </button>
+        <button id="btnToggleWebPanel" class="icon-btn toggle-btn" title="Toggle Local Web Control Panel">
+          <span>Web Panel</span>
+        </button>
+        <button id="btnToggleBottom" class="icon-btn toggle-btn active" title="Toggle Output & Serial Monitor">
+          <span>Serial Monitor</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main IDE Body -->
+    <div class="ide-body">
+      <!-- Left Activity Rail -->
+      <nav class="activity-rail" aria-label="IDE Panels">
+        <button class="rail-btn active" data-panel="tutorial" title="Guided Tutorial & Progress">
+          <span class="rail-icon">&#128640;</span>
+          <span class="rail-label">Tutorial</span>
+        </button>
+        <button class="rail-btn" data-panel="files" title="Sketchbook & Web Files">
+          <span class="rail-icon">&#128193;</span>
+          <span class="rail-label">Files</span>
+        </button>
+        <button class="rail-btn" data-panel="libraries" title="Pre-Vetted Kit Libraries">
+          <span class="rail-icon">&#128218;</span>
+          <span class="rail-label">Libraries</span>
+        </button>
+        <button class="rail-btn" data-panel="board" title="Board, Drivers & Pinout">
+          <span class="rail-icon">&#128268;</span>
+          <span class="rail-label">Board</span>
+        </button>
+        <button class="rail-btn" data-panel="github" title="Optional GitHub Sync">
+          <span class="rail-icon">&#9729;</span>
+          <span class="rail-label">GitHub</span>
+        </button>
+      </nav>
+
+      <!-- Left Sidebar Content -->
+      <aside id="sidebar" class="sidebar">
+        <!-- Tutorial & Progress Panel -->
+        <section id="panel-tutorial" class="sidebar-panel active"></section>
+
+        <!-- Sketchbook & Project Files Panel -->
+        <section id="panel-files" class="sidebar-panel">
+          <div class="panel-header">
+            <h2>Project Files</h2>
+            <button id="btnNewProject" class="btn-sm">+ New Sketch</button>
+          </div>
+          <div class="sub-block">
+            <label class="field-label" for="projectSelect">Active Project</label>
+            <select id="projectSelect" class="full-select"></select>
+          </div>
+          <div class="sub-block">
+            <div class="section-caption">ESP32 Firmware (.ino)</div>
+            <ul id="firmwareFileList" class="file-list"></ul>
+          </div>
+          <div class="sub-block">
+            <div class="section-caption">Local Web Panel (No Reflash)</div>
+            <ul id="webFileList" class="file-list"></ul>
+          </div>
+        </section>
+
+        <!-- Pre-Vetted Libraries Panel -->
+        <section id="panel-libraries" class="sidebar-panel">
+          <div class="panel-header">
+            <h2>Vetted Libraries</h2>
+            <button id="btnInstallAllLibs" class="btn-sm accent">Install All</button>
+          </div>
+          <p class="panel-desc">Only libraries verified for the FSPA CubeSat kit are shown so students never install incompatible packages.</p>
+          <div id="libraryList" class="card-list"></div>
+        </section>
+
+        <!-- Board, Drivers & Pinout Panel -->
+        <section id="panel-board" class="sidebar-panel"></section>
+
+        <!-- Optional GitHub Sync Panel -->
+        <section id="panel-github" class="sidebar-panel"></section>
+      </aside>
+
+      <!-- Center Workspace + Bottom Drawer -->
+      <div class="workspace-col">
+        <div class="center-split">
+          <!-- Lesson 1 Setup & Hardware Proof Pane (shown on Lesson 1 instead of Lesson 2 code) -->
+          <div id="lesson1SetupPane" class="setup-proof-pane hidden"></div>
+
+          <!-- Code Editor Pane -->
+          <div id="editorPane" class="editor-pane">
+            <div class="tab-bar" id="editorTabs"></div>
+            <div id="explainerBanner" class="explainer-banner hidden"></div>
+            <div class="editor-meta-bar">
+              <span id="activeFileLabel">MyCubeSat.ino</span>
+              <span id="activeFileBadge" class="file-mode-badge">ESP32 Firmware</span>
+              <span id="saveStateLabel" class="save-state">Saved</span>
+            </div>
+            <div class="editor-container">
+              <div id="lineNumbers" class="line-numbers">1</div>
+              <div class="code-stage">
+                <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
+                <textarea id="codeInput" class="code-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded Local Web Control Panel Pane -->
+          <div id="webPanelPane" class="web-panel-pane hidden">
+            <div class="web-panel-bar">
+              <div class="web-panel-title">
+                <strong>Satellite Web Panel</strong>
+                <span class="tag-local">Local Hot-Reload</span>
+              </div>
+              <div class="web-panel-controls">
+                <input id="espHostInput" type="text" value="mysatellite.local" placeholder="mysatellite.local or ESP32 IP" />
+                <button id="btnResolveMdns" class="btn-sm" title="Resolve mysatellite.local IP">Find</button>
+                <button id="btnConnectPanel" class="btn-sm accent">Connect</button>
+                <button id="btnReloadPanel" class="btn-sm" title="Reload Local Web UI">Reload</button>
+              </div>
+            </div>
+            <div id="detectedIpBanner" class="ip-banner hidden"></div>
+            <iframe id="webPanelFrame" class="web-panel-frame" title="Satellite Web Control Panel"></iframe>
+          </div>
+        </div>
+
+        <!-- Bottom Console & Serial Monitor Drawer -->
+        <div id="bottomDrawer" class="bottom-drawer">
+          <div class="drawer-header">
+            <div class="drawer-tabs">
+              <button class="drawer-tab active" data-drawer="output">Output</button>
+              <button class="drawer-tab" data-drawer="serial">Serial Monitor</button>
+            </div>
+            <div class="drawer-actions">
+              <span id="serialStatusBadge" class="serial-badge">Serial: Disconnected</span>
+              <button id="btnClearConsole" class="btn-sm">Clear</button>
+            </div>
+          </div>
+
+          <div id="drawer-output" class="drawer-body active">
+            <div id="buildHintBanner" class="hint-banner hidden"></div>
+            <pre id="buildOutputLog" class="console-log">FSPA Dev Studio ready. Start with Lesson 1 in the Tutorial sidebar!</pre>
+          </div>
+
+          <div id="drawer-serial" class="drawer-body">
+            <div class="serial-controls">
+              <select id="serialBaudSelect">
+                <option value="115200" selected>115200 baud</option>
+                <option value="9600">9600 baud</option>
+                <option value="921600">921600 baud</option>
+              </select>
+              <button id="btnSerialToggle" class="btn-sm accent">Connect Serial</button>
+              <input id="serialSendInput" type="text" placeholder="Type message to send to ESP32 and press Enter..." />
+              <select id="serialLineEnding">
+                <option value="\n" selected>Newline (NL)</option>
+                <option value="\r\n">Both NL &amp; CR</option>
+                <option value="">No line ending</option>
+              </select>
+              <button id="btnSerialSend" class="btn-sm">Send</button>
+              <label class="inline-check"><input type="checkbox" id="chkAutoScroll" checked /> Autoscroll</label>
+            </div>
+            <pre id="serialOutputLog" class="console-log serial-log"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple Modal for New Project / Export Report -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal</h3>
+        <button id="modalCloseBtn" class="btn-sm">Close</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
